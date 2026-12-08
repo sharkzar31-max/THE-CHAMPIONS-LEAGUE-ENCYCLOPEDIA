@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UEFA Champions League Archive (1956–2026)</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #060b19;
+      background-image: linear-gradient(to bottom, rgba(6, 11, 25, 0.85), rgba(6, 11, 25, 0.96)), url("ucl-bg.jpg");
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: #f8fafc;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-nav {
+      background: rgba(6, 11, 25, 0.94);
+      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      transition: color 0.18s ease;
+    }
+
+    .top-nav a:first-child {
+      color: #e2e8f0;
+      text-transform: uppercase;
+    }
+
+    .top-nav a:hover {
+      color: #93c5fd;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 70px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 46px 24px 40px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.42));
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      margin-bottom: 40px;
+    }
+
+    .hero-logo {
+      display: block;
+      margin: 0 auto 16px;
+      width: 116px;
+      height: 116px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(250, 204, 21, 0.7);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.45);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #cbd5e1;
+      font-size: 15.5px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      padding-left: 12px;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .eras-section {
+      margin-bottom: 46px;
+    }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .era-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .era-card:hover {
+      transform: translateY(-4px);
+      border-color: #60a5fa;
+      box-shadow: 0 14px 30px rgba(30, 64, 175, 0.3);
+    }
+
+    .era-years {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #facc15;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .era-card h3 {
+      font-size: 19px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .era-card p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .era-link-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #60a5fa;
+    }
+
+    .leaderboards-section {
+      margin-bottom: 32px;
+    }
+
+    .leaderboard-drawer {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .leaderboard-drawer summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 17px 22px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+    }
+
+    .leaderboard-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .leaderboard-table th {
+      text-align: left;
+      padding: 12px 18px;
+      background: rgba(2, 6, 23, 0.72);
+      color: #94a3b8;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .leaderboard-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      color: #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .rank-cell {
+      font-weight: 700;
+      color: #94a3b8;
+      width: 60px;
+    }
+
+    .rank-cell.rank-1 {
+      color: #facc15;
+    }
+
+    .stat-pill {
+      display: inline-block;
+      min-width: 34px;
+      text-align: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      background-color: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+    }
+
+    .stat-pill.blue {
+      background-color: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+    }
+
+    .club-crest {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      vertical-align: middle;
+      margin-left: 8px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 2px;
+    }
+
+    .player-trigger {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      text-decoration: underline;
+      text-decoration-color: rgba(96, 165, 250, 0.55);
+      text-underline-offset: 3px;
+    }
+
+    .player-trigger:hover {
+      color: #60a5fa;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .spotlight-card {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .spotlight-layout {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .spotlight-role {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #facc15;
+      margin-bottom: 4px;
+    }
+
+    .spotlight-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .spotlight-clubs {
+      font-size: 13.5px;
+      color: #93c5fd;
+      margin-bottom: 16px;
+    }
+
+    .spotlight-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spotlight-stat-box {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .spotlight-stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .spotlight-stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .spotlight-highlights-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .spotlight-campaigns {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .spotlight-photo-box {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .spotlight-photo-box img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    @media (max-width: 680px) {
+      .spotlight-layout {
+        grid-template-columns: 1fr;
+      }
+      .spotlight-photo-box img {
+        height: 240px;
+      }
+      .spotlight-stats {
+        grid-template-columns: 1fr;
+      }
+    }.archive-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .archive-search-input {
+      flex: 1 1 280px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .archive-search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .archive-search-input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .archive-search-clear {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .archive-search-clear:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .archive-search-status {
+      width: 100%;
+      font-size: 13px;
+      color: #93c5fd;
+      min-height: 18px;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+@media (max-width: 768px) {
+      .top-nav {
+        padding: 10px 14px;
+      }
+
+      .top-nav-inner {
+        gap: 10px 16px;
+      }
+
+      .top-nav a {
+        font-size: 13px;
+      }
+
+      .container {
+        padding: 20px 14px 48px;
+      }
+
+      .hero {
+        padding: 30px 16px 26px;
+        margin-bottom: 28px;
+      }
+
+      .hero-logo {
+        width: 92px;
+        height: 92px;
+      }
+
+      .era-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .leaderboard-drawer summary {
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+
+      .leaderboard-table th,
+      .leaderboard-table td {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      .top-nav,
+      .archive-search-wrap,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .hero,
+      .era-card,
+      .leaderboard-drawer {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .hero h1,
+      .section-title,
+      .era-card h3,
+      .leaderboard-drawer summary,
+      .leaderboard-table td,
+      .player-trigger {
+        color: #111827 !important;
+        text-decoration: none !important;
+      }
+
+      .leaderboard-table th {
+        background: #f3f4f6 !important;
+        color: #374151 !important;
+      }
+
+      .leaderboard-drawer {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a href="index.html">&larr; HOME</a>
+      <a href="1956-1966.html">1956–66</a>
+      <a href="1967-1977.html">1967–77</a>
+      <a href="1978-1988.html">1978–88</a>
+      <a href="1989-1999.html">1989–99</a>
+      <a href="2000-2010.html">2000–10</a>
+      <a href="2011-2021.html">2011–21</a>
+      <a href="2022-2026.html">2022–26</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <img src="ucl-logo.jpg" alt="UEFA Champions League Emblem" class="hero-logo" onerror="this.style.display='none'">
+      <h1>UEFA Champions League Archive</h1>
+      <p>European Cup and UEFA Champions League history from 1956 to 2026, eras, and all-time leaderboards.</p>
+    </header>
+<div class="archive-search-wrap">
+      <input
+        type="search"
+        id="archiveSearch"
+        class="archive-search-input"
+        placeholder="Filter eras, clubs, years, players, or managers (e.g., Real Madrid, 1999, Ancelotti)..."
+        aria-label="Filter archive eras and leaderboards"
+        oninput="filterArchive(this.value)"
+      >
+      <button type="button" class="archive-search-clear" onclick="clearArchiveFilter()">Clear</button>
+      <div id="archiveSearchStatus" class="archive-search-status"></div>
+    </div>
+    <section class="eras-section">
+      <h2 class="section-title">Historical Eras (1956–2026)</h2>
+      <div class="era-grid">
+        <a href="1956-1966.html" class="era-card">
+          <div>
+            <div class="era-years">1956 – 1966</div>
+            <h3>1956–1966 Era</h3>
+            <p>Explore the European Cup and Champions League history of the 1956–1966 era.</p>
+          </div>
+          <span class="era-link-label">Explore Era &rarr;</span>
+        </a>
+
+        <a href="1967-1977.html" class="era-card">
+          <div>
+            <div class="era-years">1967 – 1977</div>
+            <h3>1967–1977 Era</h3>
+            <p>Explore the European Cup and Champions League history of the 1967–1977 era.</p>
+          </div>
+          <span class="era-link-label">Explore Era &rarr;</span>
+        </a>
+
+        <a href="1978-1988.html" class="era-card">
+          <div>
+            <div class="era-years">1978 – 1988</div>
+            <h3>1978–1988 Era</h3>
+            <p>Explore the European Cup and Champions League history of the 1978–1988 era.</p>
+          </div>
+          <span class="era-link-label">Explore Era &rarr;</span>
+        </a>
+
+        <a href="1989-1999.html" class="era-card">
+          <div>
+            <div class="era-years">1989 – 1999</div>
+            <h3>1989–1999 Era</h3>
+            <p>Explore the European Cup and Champions League history of the 1989–1999 era.</p>
+          </div>
+          <span class="era-link-label">Explore Era &rarr;</span>
+        </a>
+
+        <a href="2000-2010.html" class="era-card">
+          <div>
+            <div class="era-years">2000 – 2010</div>
+            <h3>2000–2010 Era</h3>
+            <p>Explore the European Cup and Champions League history of the 2000–2010 era.</p>
+          </div>
+          <span class="era-link-label">Explore Era &rarr;</span>
+        </a>
+
+        <a href="2011-2021.html" class="era-card">
+          <div>
+            <div class="era-years">2011 – 2021</div>
+            <h3>2011–2021 Era</h3>
+            <p>Explore the European Cup and Champions League history of the 2011–2021 era.</p>
+          </div>
+          <span class="era-link-label">Explore Era &rarr;</span>
+        </a>
+
+        <a href="2022-2026.html" class="era-card">
+          <div>
+            <div class="era-years">2022 – 2026</div>
+            <h3>2022–2026 Era</h3>
+            <p>Explore the European Cup and Champions League history of the 2022–2026 era.</p>
+          </div>
+          <span class="era-link-label">Explore Era &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="leaderboards-section">
+      <h2 class="section-title">All-Time Leaderboards</h2>
+
+      <details class="leaderboard-drawer">
+        <summary>
+          <span>&#9662; &#127942; All-Time Champions League Winners</span>
+          <span class="summary-badge">71 Editions</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Club</th>
+                <th>Country</th>
+                <th>Titles</th>
+                <th>Winning Years</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rank-cell rank-1">1</td>
+                <td><strong>Real Madrid</strong> <img src="realmadrid.jpg" alt="Real Madrid crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Spain</td>
+                <td><span class="stat-pill">15</span></td>
+                <td>1956, 1957, 1958, 1959, 1960, 1966, 1998, 2000, 2002, 2014, 2016, 2017, 2018, 2022, 2024</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">2</td>
+                <td><strong>AC Milan</strong> <img src="acmilan.jpg" alt="AC Milan crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Italy</td>
+                <td><span class="stat-pill">7</span></td>
+                <td>1963, 1969, 1989, 1990, 1994, 2003, 2007</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">3</td>
+                <td><strong>Bayern Munich</strong> <img src="bayern.jpg" alt="Bayern Munich crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Germany</td>
+                <td><span class="stat-pill">6</span></td>
+                <td>1974, 1975, 1976, 2001, 2013, 2020</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">3</td>
+                <td><strong>Liverpool</strong> <img src="liverpool.jpg" alt="Liverpool crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>England</td>
+                <td><span class="stat-pill">6</span></td>
+                <td>1977, 1978, 1981, 1984, 2005, 2019</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><strong>FC Barcelona</strong> <img src="barcelona.jpg" alt="FC Barcelona crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Spain</td>
+                <td><span class="stat-pill">5</span></td>
+                <td>1992, 2006, 2009, 2011, 2015</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">6</td>
+                <td><strong>Ajax</strong> <img src="ajax.jpg" alt="Ajax crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Netherlands</td>
+                <td><span class="stat-pill blue">4</span></td>
+                <td>1971, 1972, 1973, 1995</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">7</td>
+                <td><strong>Inter Milan</strong> <img src="inter.jpg" alt="Inter Milan crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Italy</td>
+                <td><span class="stat-pill blue">3</span></td>
+                <td>1964, 1965, 2010</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">7</td>
+                <td><strong>Manchester United</strong> <img src="manutd.jpg" alt="Manchester United crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>England</td>
+                <td><span class="stat-pill blue">3</span></td>
+                <td>1968, 1999, 2008</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><strong>Juventus</strong> <img src="juventus.jpg" alt="Juventus crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Italy</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1985, 1996</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><strong>Benfica</strong> <img src="benfica.jpg" alt="Benfica crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Portugal</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1961, 1962</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><strong>Chelsea</strong> <img src="chelsea.jpg" alt="Chelsea crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>England</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>2012, 2021</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><strong>Nottingham Forest</strong> <img src="nottinghamforest.jpg" alt="Nottingham Forest crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>England</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1979, 1980</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><strong>FC Porto</strong> <img src="porto.jpg" alt="FC Porto crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Portugal</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1987, 2004</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><strong>Paris Saint-Germain</strong> <img src="psg.jpg" alt="Paris Saint-Germain crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>France</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>2025, 2026</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Celtic</strong> <img src="celtic.jpg" alt="Celtic crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Scotland</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1967</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Hamburger SV</strong> <img src="hsv.jpg" alt="Hamburger SV crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Germany</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1983</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Steaua Bucharest</strong> <img src="steaua.jpg" alt="Steaua Bucharest crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Romania</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1986</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Olympique de Marseille</strong> <img src="marseille.jpg" alt="Olympique de Marseille crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>France</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1993</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Borussia Dortmund</strong> <img src="dortmund.jpg" alt="Borussia Dortmund crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Germany</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1997</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Feyenoord</strong> <img src="feyenoord.jpg" alt="Feyenoord crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Netherlands</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1970</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Aston Villa</strong> <img src="astonvilla.jpg" alt="Aston Villa crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>England</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1982</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>PSV Eindhoven</strong> <img src="psv.jpg" alt="PSV Eindhoven crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Netherlands</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1988</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Red Star Belgrade</strong> <img src="redstar.jpg" alt="Red Star Belgrade crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>Yugoslavia / Serbia</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>1991</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">15</td>
+                <td><strong>Manchester City</strong> <img src="mancity.jpg" alt="Manchester City crest" class="club-crest" onerror="this.style.display='none'"></td>
+                <td>England</td>
+                <td><span class="stat-pill blue">1</span></td>
+                <td>2023</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="leaderboard-drawer">
+        <summary>
+          <span>&#9662; &#9917; Top 10 Goal Scorers</span>
+          <span class="summary-badge">Main Competition + Qualifying</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Clubs</th>
+                <th>Goals</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rank-cell rank-1">1</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('ronaldo')">Cristiano Ronaldo</button></td>
+                <td>Sporting CP, Man Utd, Real Madrid, Juventus</td>
+                <td><span class="stat-pill">140</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">2</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('messi')">Lionel Messi</button></td>
+                <td>Barcelona, Paris Saint-Germain</td>
+                <td><span class="stat-pill">129</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">3</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('lewandowski')">Robert Lewandowski</button></td>
+                <td>Borussia Dortmund, Bayern Munich, Barcelona</td>
+                <td><span class="stat-pill">105</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">4</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('benzema')">Karim Benzema</button></td>
+                <td>Lyon, Real Madrid</td>
+                <td><span class="stat-pill">90</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('mbappe')">Kylian Mbappé</button></td>
+                <td>Monaco, Paris Saint-Germain, Real Madrid</td>
+                <td><span class="stat-pill">72</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">6</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('raul')">Raúl González</button></td>
+                <td>Real Madrid, Schalke 04</td>
+                <td><span class="stat-pill blue">71</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">7</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('haaland')">Erling Haaland</button></td>
+                <td>Red Bull Salzburg, Borussia Dortmund, Man City</td>
+                <td><span class="stat-pill blue">61</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">8</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('kane')">Harry Kane</button></td>
+                <td>Tottenham Hotspur, Bayern Munich</td>
+                <td><span class="stat-pill blue">58</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('muller')">Thomas Müller</button></td>
+                <td>Bayern Munich</td>
+                <td><span class="stat-pill blue">57</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">10</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('vannistelrooy')">Ruud van Nistelrooy</button></td>
+                <td>PSV Eindhoven, Man Utd, Real Madrid</td>
+                <td><span class="stat-pill blue">56</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="leaderboard-drawer">
+        <summary>
+          <span>&#9662; &#127919; Top 10 Assist Leaders</span>
+          <span class="summary-badge">Official Assists</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Clubs</th>
+                <th>Assists</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rank-cell rank-1">1</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('ronaldo')">Cristiano Ronaldo</button></td>
+                <td>Sporting CP, Man Utd, Real Madrid, Juventus</td>
+                <td><span class="stat-pill">42</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">2</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('dimaria')">Ángel Di María</button></td>
+                <td>Benfica, Real Madrid, PSG, Juventus</td>
+                <td><span class="stat-pill">41</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">3</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('messi')">Lionel Messi</button></td>
+                <td>Barcelona, Paris Saint-Germain</td>
+                <td><span class="stat-pill">40</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">4</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('neymar')">Neymar</button></td>
+                <td>Barcelona, Paris Saint-Germain</td>
+                <td><span class="stat-pill">33</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('vinicius')">Vinícius Júnior</button></td>
+                <td>Real Madrid</td>
+                <td><span class="stat-pill">31</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">6</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('giggs')">Ryan Giggs</button></td>
+                <td>Manchester United</td>
+                <td><span class="stat-pill blue">31</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">7</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('xavi')">Xavi Hernández</button></td>
+                <td>Barcelona</td>
+                <td><span class="stat-pill blue">30</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">8</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('benzema')">Karim Benzema</button></td>
+                <td>Lyon, Real Madrid</td>
+                <td><span class="stat-pill blue">29</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">9</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('muller')">Thomas Müller</button></td>
+                <td>Bayern Munich</td>
+                <td><span class="stat-pill blue">29</span></td>
+              </tr>
+              <tr>
+                <td class="rank-cell">10</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('iniesta')">Andrés Iniesta</button></td>
+                <td>Barcelona</td>
+                <td><span class="stat-pill blue">29</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="leaderboard-drawer">
+        <summary>
+          <span>&#9662; &#129504; Most Successful Managers</span>
+          <span class="summary-badge">Multiple &amp; Iconic Winners</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Manager</th>
+                <th>Winning Clubs</th>
+                <th>Titles</th>
+                <th>Winning Seasons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rank-cell rank-1">1</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('ancelotti')">Carlo Ancelotti</button></td>
+                <td>AC Milan (2), Real Madrid (3)</td>
+                <td><span class="stat-pill">5</span></td>
+                <td>2002–03, 2006–07, 2013–14, 2021–22, 2023–24</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">2</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('paisley')">Bob Paisley</button></td>
+                <td>Liverpool</td>
+                <td><span class="stat-pill">3</span></td>
+                <td>1976–77, 1977–78, 1980–81</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">2</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('zidane')">Zinedine Zidane</button></td>
+                <td>Real Madrid</td>
+                <td><span class="stat-pill">3</span></td>
+                <td>2015–16, 2016–17, 2017–18</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">2</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('guardiola')">Pep Guardiola</button></td>
+                <td>Barcelona (2), Manchester City (1)</td>
+                <td><span class="stat-pill">3</span></td>
+                <td>2008–09, 2010–11, 2022–23</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('villalonga')">José Villalonga</button></td>
+                <td>Real Madrid</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1955–56, 1956–57</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('carniglia')">Luis Carniglia</button></td>
+                <td>Real Madrid</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1957–58, 1958–59</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('guttmann')">Béla Guttmann</button></td>
+                <td>Benfica</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1960–61, 1961–62</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('herrera')">Helenio Herrera</button></td>
+                <td>Inter Milan</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1963–64, 1964–65</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('rocco')">Nereo Rocco</button></td>
+                <td>AC Milan</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1962–63, 1968–69</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('clough')">Brian Clough</button></td>
+                <td>Nottingham Forest</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1978–79, 1979–80</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('hitzfeld')">Ottmar Hitzfeld</button></td>
+                <td>Borussia Dortmund (1), Bayern Munich (1)</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1996–97, 2000–01</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('ferguson')">Sir Alex Ferguson</button></td>
+                <td>Manchester United</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1998–99, 2007–08</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('mourinho')">José Mourinho</button></td>
+                <td>FC Porto (1), Inter Milan (1)</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>2003–04, 2009–10</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('heynckes')">Jupp Heynckes</button></td>
+                <td>Real Madrid (1), Bayern Munich (1)</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1997–98, 2012–13</td>
+              </tr>
+              <tr>
+                <td class="rank-cell">5</td>
+                <td><button type="button" class="player-trigger" onclick="openProfile('delbosque')">Vicente del Bosque</button></td>
+                <td>Real Madrid</td>
+                <td><span class="stat-pill blue">2</span></td>
+                <td>1999–2000, 2001–02</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      UEFA Champions League Archive (1956–2026)
+    </footer>
+  </div>
+
+  <div id="profileModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="spotlight-card">
+      <button type="button" class="modal-close" aria-label="Close profile" onclick="closeProfile()">&times;</button>
+      <div class="spotlight-layout">
+        <div>
+          <div id="mRole" class="spotlight-role">Player Spotlight</div>
+          <h3 id="mName" class="spotlight-name">Player Name</h3>
+          <div id="mClubs" class="spotlight-clubs">Clubs</div>
+
+          <div class="spotlight-stats">
+            <div class="spotlight-stat-box">
+              <div id="mStat1Label" class="spotlight-stat-label">Stat 1</div>
+              <div id="mStat1Val" class="spotlight-stat-val">0</div>
+            </div>
+            <div class="spotlight-stat-box">
+              <div id="mStat2Label" class="spotlight-stat-label">Stat 2</div>
+              <div id="mStat2Val" class="spotlight-stat-val">0</div>
+            </div>
+            <div class="spotlight-stat-box">
+              <div id="mStat3Label" class="spotlight-stat-label">Stat 3</div>
+              <div id="mStat3Val" class="spotlight-stat-val">0</div>
+            </div>
+          </div>
+
+          <div class="spotlight-highlights-title">Campaign Highlights</div>
+          <p id="mCampaigns" class="spotlight-campaigns"></p>
+        </div>
+
+        <div class="spotlight-photo-box">
+          <img id="mPhoto" src="ucl-logo.jpg" alt="Profile Photo" onerror="this.onerror=null; this.src='ucl-logo.jpg';">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const uclProfiles = {
+      "ronaldo": {
+        role: "Player Spotlight • Forward",
+        name: "Cristiano Ronaldo",
+        clubs: "Sporting CP, Manchester United, Real Madrid, Juventus",
+        stat1Label: "UCL Titles",
+        stat1Val: "5",
+        stat2Label: "Goals / Assists",
+        stat2Val: "140 / 42",
+        stat3Label: "Single-Season Record",
+        stat3Val: "17 Goals",
+        photo: "ronaldo.jpg",
+        campaigns: "All-time leading scorer and assist provider in competition history. Won his first title with Manchester United in 2008 before spearheading Real Madrid's four triumphs in five seasons (2014, 2016, 2017, 2018), including a record 17 goals in 2013–14."
+      },
+      "messi": {
+        role: "Player Spotlight • Forward",
+        name: "Lionel Messi",
+        clubs: "FC Barcelona, Paris Saint-Germain",
+        stat1Label: "UCL Titles",
+        stat1Val: "4",
+        stat2Label: "Goals / Assists",
+        stat2Val: "129 / 40",
+        stat3Label: "Group Stage Goals",
+        stat3Val: "80",
+        photo: "messi.jpg",
+        campaigns: "Won four Champions League crowns with FC Barcelona (2006, 2009, 2011, 2015), scoring iconic final goals in 2009 and 2011 and finishing as top scorer six times."
+      },
+      "lewandowski": {
+        role: "Player Spotlight • Striker",
+        name: "Robert Lewandowski",
+        clubs: "Borussia Dortmund, Bayern Munich, FC Barcelona",
+        stat1Label: "UCL Titles",
+        stat1Val: "1",
+        stat2Label: "Total Goals",
+        stat2Val: "105",
+        stat3Label: "2019–20 Campaign",
+        stat3Val: "15 Goals",
+        photo: "lewandowski.jpg",
+        campaigns: "Third player in history to surpass 100 Champions League goals, highlighted by his 15-goal treble-winning run with Bayern Munich in 2019–20."
+      },
+      "benzema": {
+        role: "Player Spotlight • Striker",
+        name: "Karim Benzema",
+        clubs: "Olympique Lyonnais, Real Madrid",
+        stat1Label: "UCL Titles",
+        stat1Val: "5",
+        stat2Label: "Goals / Assists",
+        stat2Val: "90 / 29",
+        stat3Label: "2021–22 Campaign",
+        stat3Val: "15 Goals",
+        photo: "benzema.jpg",
+        campaigns: "Five-time European champion with Real Madrid (2014, 2016, 2017, 2018, 2022) and captain of the 2021–22 knockout run."
+      },
+      "mbappe": {
+        role: "Player Spotlight • Forward",
+        name: "Kylian Mbappé",
+        clubs: "AS Monaco, Paris Saint-Germain, Real Madrid",
+        stat1Label: "Total Goals",
+        stat1Val: "72",
+        stat2Label: "Breakout Season",
+        stat2Val: "2016–17",
+        stat3Label: "Finals Reached",
+        stat3Val: "2020",
+        photo: "mbappe.jpg",
+        campaigns: "Shot to prominence powering AS Monaco to the 2017 semi-finals and reached the 2020 final with Paris Saint-Germain."
+      },
+      "raul": {
+        role: "Player Spotlight • Forward",
+        name: "Raúl González",
+        clubs: "Real Madrid, Schalke 04",
+        stat1Label: "UCL Titles",
+        stat1Val: "3",
+        stat2Label: "Total Goals",
+        stat2Val: "71",
+        stat3Label: "Final Goals",
+        stat3Val: "2",
+        photo: "raul.jpg",
+        campaigns: "Won three Champions League titles with Real Madrid (1998, 2000, 2002) and scored in two finals."
+      },
+      "haaland": {
+        role: "Player Spotlight • Striker",
+        name: "Erling Haaland",
+        clubs: "Red Bull Salzburg, Borussia Dortmund, Manchester City",
+        stat1Label: "UCL Titles",
+        stat1Val: "1",
+        stat2Label: "Total Goals",
+        stat2Val: "61",
+        stat3Label: "2022–23 Treble",
+        stat3Val: "12 Goals",
+        photo: "haaland.jpg",
+        campaigns: "Helped fire Manchester City to their maiden European Cup and continental treble in 2022–23."
+      },
+      "kane": {
+        role: "Player Spotlight • Striker",
+        name: "Harry Kane",
+        clubs: "Tottenham Hotspur, Bayern Munich",
+        stat1Label: "Total Goals",
+        stat1Val: "58",
+        stat2Label: "Finals Reached",
+        stat2Val: "2019",
+        stat3Label: "2023–24 Golden Boot",
+        stat3Val: "8 Goals",
+        photo: "kane.jpg",
+        campaigns: "Reached the 2019 final with Tottenham Hotspur and finished joint top scorer in 2023–24 with Bayern Munich."
+      },
+      "muller": {
+        role: "Player Spotlight • Attacking Midfielder",
+        name: "Thomas Müller",
+        clubs: "Bayern Munich",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Goals / Assists",
+        stat2Val: "57 / 29",
+        stat3Label: "Appearances",
+        stat3Val: "150+",
+        photo: "muller.jpg",
+        campaigns: "Won two Champions League titles with Bayern Munich (2013, 2020) and ranks among the all-time leaders in both goals and assists."
+      },
+      "vannistelrooy": {
+        role: "Player Spotlight • Striker",
+        name: "Ruud van Nistelrooy",
+        clubs: "PSV Eindhoven, Manchester United, Real Madrid",
+        stat1Label: "Total Goals",
+        stat1Val: "56",
+        stat2Label: "Top Scorer Seasons",
+        stat2Val: "3",
+        stat3Label: "2002–03 Campaign",
+        stat3Val: "12 Goals",
+        photo: "vannistelrooy.jpg",
+        campaigns: "Finished as competition top scorer three times across the early-to-mid 2000s."
+      },
+      "dimaria": {
+        role: "Player Spotlight • Winger",
+        name: "Ángel Di María",
+        clubs: "Benfica, Real Madrid, Paris Saint-Germain, Juventus",
+        stat1Label: "UCL Titles",
+        stat1Val: "1",
+        stat2Label: "Total Assists",
+        stat2Val: "41",
+        stat3Label: "2014 Final",
+        stat3Val: "Man of the Match",
+        photo: "dimaria.jpg",
+        campaigns: "Named Man of the Match in Real Madrid's 2014 final triumph and ranked among the top assist providers in competition history."
+      },
+      "neymar": {
+        role: "Player Spotlight • Forward",
+        name: "Neymar",
+        clubs: "FC Barcelona, Paris Saint-Germain",
+        stat1Label: "UCL Titles",
+        stat1Val: "1",
+        stat2Label: "Total Assists",
+        stat2Val: "33",
+        stat3Label: "2014–15 Campaign",
+        stat3Val: "10 Goals",
+        photo: "neymar.jpg",
+        campaigns: "Scored in the 2015 Berlin final with Barcelona and reached the 2020 final with Paris Saint-Germain."
+      },
+      "vinicius": {
+        role: "Player Spotlight • Winger",
+        name: "Vinícius Júnior",
+        clubs: "Real Madrid",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Total Assists",
+        stat2Val: "31",
+        stat3Label: "Final Goals",
+        stat3Val: "2022 & 2024",
+        photo: "vinicius.jpg",
+        campaigns: "Scored winning goals in both the 2022 and 2024 Champions League finals for Real Madrid."
+      },
+      "giggs": {
+        role: "Player Spotlight • Midfielder",
+        name: "Ryan Giggs",
+        clubs: "Manchester United",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Total Assists",
+        stat2Val: "31",
+        stat3Label: "Finals Played",
+        stat3Val: "4",
+        photo: "giggs.jpg",
+        campaigns: "Two-time European champion with Manchester United (1999, 2008) across more than two decades of European football."
+      },
+      "xavi": {
+        role: "Player Spotlight • Midfielder",
+        name: "Xavi Hernández",
+        clubs: "FC Barcelona",
+        stat1Label: "UCL Titles",
+        stat1Val: "4",
+        stat2Label: "Total Assists",
+        stat2Val: "30",
+        stat3Label: "2009 Final",
+        stat3Val: "Man of the Match",
+        photo: "xavi.jpg",
+        campaigns: "Four-time Champions League winner with FC Barcelona (2006, 2009, 2011, 2015)."
+      },
+      "iniesta": {
+        role: "Player Spotlight • Midfielder",
+        name: "Andrés Iniesta",
+        clubs: "FC Barcelona",
+        stat1Label: "UCL Titles",
+        stat1Val: "4",
+        stat2Label: "Total Assists",
+        stat2Val: "29",
+        stat3Label: "2015 Final",
+        stat3Val: "Man of the Match",
+        photo: "iniesta.jpg",
+        campaigns: "Four-time Champions League winner with FC Barcelona (2006, 2009, 2011, 2015) and Man of the Match in the 2015 final."
+      },
+      "ancelotti": {
+        role: "Manager Spotlight",
+        name: "Carlo Ancelotti",
+        clubs: "AC Milan, Real Madrid",
+        stat1Label: "UCL Titles",
+        stat1Val: "5",
+        stat2Label: "Finals Reached",
+        stat2Val: "6",
+        stat3Label: "Clubs Won With",
+        stat3Val: "2",
+        photo: "ancelotti.jpg",
+        campaigns: "Won five European Cups as a manager—two with AC Milan (2003, 2007) and three with Real Madrid (2014, 2022, 2024)."
+      },
+      "paisley": {
+        role: "Manager Spotlight",
+        name: "Bob Paisley",
+        clubs: "Liverpool",
+        stat1Label: "UCL Titles",
+        stat1Val: "3",
+        stat2Label: "Winning Years",
+        stat2Val: "1977, 78, 81",
+        stat3Label: "Finals Won",
+        stat3Val: "3 / 3",
+        photo: "paisley.jpg",
+        campaigns: "Guided Liverpool to three European Cups in five seasons (1977, 1978, 1981)."
+      },
+      "zidane": {
+        role: "Manager Spotlight",
+        name: "Zinedine Zidane",
+        clubs: "Real Madrid",
+        stat1Label: "UCL Titles",
+        stat1Val: "3",
+        stat2Label: "Consecutive Titles",
+        stat2Val: "2016–2018",
+        stat3Label: "Finals Won",
+        stat3Val: "3 / 3",
+        photo: "zidane.jpg",
+        campaigns: "Won three consecutive Champions League titles with Real Madrid from 2016 to 2018."
+      },
+      "guardiola": {
+        role: "Manager Spotlight",
+        name: "Pep Guardiola",
+        clubs: "FC Barcelona, Bayern Munich, Manchester City",
+        stat1Label: "UCL Titles",
+        stat1Val: "3",
+        stat2Label: "Continental Trebles",
+        stat2Val: "2",
+        stat3Label: "Clubs Won With",
+        stat3Val: "2",
+        photo: "guardiola.jpg",
+        campaigns: "Won three Champions League titles across spells at FC Barcelona (2009, 2011) and Manchester City (2023)."
+      },
+      "villalonga": {
+        role: "Manager Spotlight",
+        name: "José Villalonga",
+        clubs: "Real Madrid",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1956, 1957",
+        stat3Label: "Finals Won",
+        stat3Val: "2 / 2",
+        photo: "villalonga.jpg",
+        campaigns: "Won the first two European Cups with Real Madrid in 1956 and 1957."
+      },
+      "carniglia": {
+        role: "Manager Spotlight",
+        name: "Luis Carniglia",
+        clubs: "Real Madrid",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1958, 1959",
+        stat3Label: "Finals Won",
+        stat3Val: "2 / 2",
+        photo: "carniglia.jpg",
+        campaigns: "Won back-to-back European Cups with Real Madrid in 1958 and 1959."
+      },
+      "guttmann": {
+        role: "Manager Spotlight",
+        name: "Béla Guttmann",
+        clubs: "Benfica",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1961, 1962",
+        stat3Label: "Finals Won",
+        stat3Val: "2 / 2",
+        photo: "guttmann.jpg",
+        campaigns: "Led Benfica to consecutive European Cups in 1961 and 1962."
+      },
+      "herrera": {
+        role: "Manager Spotlight",
+        name: "Helenio Herrera",
+        clubs: "Inter Milan",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1964, 1965",
+        stat3Label: "Finals Reached",
+        stat3Val: "3",
+        photo: "herrera.jpg",
+        campaigns: "Won back-to-back European Cups with Inter Milan in 1964 and 1965."
+      },
+      "rocco": {
+        role: "Manager Spotlight",
+        name: "Nereo Rocco",
+        clubs: "AC Milan",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1963, 1969",
+        stat3Label: "Finals Won",
+        stat3Val: "2 / 2",
+        photo: "rocco.jpg",
+        campaigns: "Won two European Cups with AC Milan in 1963 and 1969."
+      },
+      "clough": {
+        role: "Manager Spotlight",
+        name: "Brian Clough",
+        clubs: "Nottingham Forest",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1979, 1980",
+        stat3Label: "Finals Won",
+        stat3Val: "2 / 2",
+        photo: "clough.jpg",
+        campaigns: "Guided Nottingham Forest to consecutive European Cups in 1979 and 1980."
+      },
+      "hitzfeld": {
+        role: "Manager Spotlight",
+        name: "Ottmar Hitzfeld",
+        clubs: "Borussia Dortmund, Bayern Munich",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1997, 2001",
+        stat3Label: "Clubs Won With",
+        stat3Val: "2",
+        photo: "hitzfeld.jpg",
+        campaigns: "Won the Champions League with Borussia Dortmund in 1997 and Bayern Munich in 2001."
+      },
+      "ferguson": {
+        role: "Manager Spotlight",
+        name: "Sir Alex Ferguson",
+        clubs: "Manchester United",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1999, 2008",
+        stat3Label: "Finals Reached",
+        stat3Val: "4",
+        photo: "ferguson.jpg",
+        campaigns: "Won two Champions League titles with Manchester United in 1999 and 2008."
+      },
+      "mourinho": {
+        role: "Manager Spotlight",
+        name: "José Mourinho",
+        clubs: "FC Porto, Inter Milan",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "2004, 2010",
+        stat3Label: "Clubs Won With",
+        stat3Val: "2",
+        photo: "mourinho.jpg",
+        campaigns: "Won the Champions League with FC Porto in 2004 and Inter Milan in 2010."
+      },
+      "heynckes": {
+        role: "Manager Spotlight",
+        name: "Jupp Heynckes",
+        clubs: "Real Madrid, Bayern Munich",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "1998, 2013",
+        stat3Label: "Finals Reached",
+        stat3Val: "3",
+        photo: "heynckes.jpg",
+        campaigns: "Won the Champions League with Real Madrid in 1998 and Bayern Munich in 2013."
+      },
+      "delbosque": {
+        role: "Manager Spotlight",
+        name: "Vicente del Bosque",
+        clubs: "Real Madrid",
+        stat1Label: "UCL Titles",
+        stat1Val: "2",
+        stat2Label: "Winning Years",
+        stat2Val: "2000, 2002",
+        stat3Label: "Finals Won",
+        stat3Val: "2 / 2",
+        photo: "delbosque.jpg",
+        campaigns: "Won two Champions League titles with Real Madrid in 2000 and 2002."
+      }
+    };
+
+    function openProfile(key) {
+      const data = uclProfiles[key];
+      if (!data) return;
+
+      document.getElementById("mRole").textContent = data.role;
+      document.getElementById("mName").textContent = data.name;
+      document.getElementById("mClubs").textContent = data.clubs;
+      document.getElementById("mStat1Label").textContent = data.stat1Label;
+      document.getElementById("mStat1Val").textContent = data.stat1Val;
+      document.getElementById("mStat2Label").textContent = data.stat2Label;
+      document.getElementById("mStat2Val").textContent = data.stat2Val;
+      document.getElementById("mStat3Label").textContent = data.stat3Label;
+      document.getElementById("mStat3Val").textContent = data.stat3Val;
+      document.getElementById("mCampaigns").textContent = data.campaigns;
+
+      const photoEl = document.getElementById("mPhoto");
+      photoEl.onerror = function () {
+        this.onerror = null;
+        this.src = "ucl-logo.jpg";
+      };
+      photoEl.src = data.photo;
+      photoEl.alt = data.name;
+
+      document.getElementById("profileModal").classList.add("open");
+    }
+
+    function closeProfile() {
+      document.getElementById("profileModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === "profileModal") {
+        closeProfile();
+      }
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeProfile();
+      }
+    });
+      function filterArchive(query) {
+      const q = query.trim().toLowerCase();
+      const statusEl = document.getElementById("archiveSearchStatus");
+      const eraCards = document.querySelectorAll(".era-grid .era-card");
+      const drawers = document.querySelectorAll(".leaderboards-section .leaderboard-drawer");
+
+      let matchedEras = 0;
+      let matchedRows = 0;
+
+      eraCards.forEach(function (card) {
+        const match = !q || card.textContent.toLowerCase().includes(q);
+        card.classList.toggle("is-hidden", !match);
+        if (match) matchedEras++;
+      });
+
+      drawers.forEach(function (drawer) {
+        const rows = drawer.querySelectorAll("tbody tr");
+        let drawerMatches = 0;
+
+        rows.forEach(function (row) {
+          const match = !q || row.textContent.toLowerCase().includes(q);
+          row.classList.toggle("is-hidden", !match);
+          if (match) {
+            drawerMatches++;
+            matchedRows++;
+          }
+        });
+
+        if (!q) {
+          drawer.classList.remove("is-hidden");
+        } else {
+          drawer.classList.toggle("is-hidden", drawerMatches === 0);
+          if (drawerMatches > 0) {
+            drawer.open = true;
+          }
+        }
+      });
+
+      if (!q) {
+        statusEl.textContent = "";
+      } else {
+        statusEl.textContent =
+          "Showing " +
+          matchedEras +
+          (matchedEras === 1 ? " era" : " eras") +
+          " and " +
+          matchedRows +
+          (matchedRows === 1 ? " leaderboard row" : " leaderboard rows") +
+          ' for "' +
+          query.trim() +
+          '".';
+      }
+    }
+
+    function clearArchiveFilter() {
+      const input = document.getElementById("archiveSearch");
+      if (!input) return;
+      input.value = "";
+      filterArchive("");
+      input.focus();
+    }
+  </script>
+</body>
+</html>

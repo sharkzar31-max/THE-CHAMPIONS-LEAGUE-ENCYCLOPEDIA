@@ -1,0 +1,17 @@
+/* Shared UCL Starball Background Across All Pages */
+body {
+  background-color: #020817 !important;
+  background-image:
+    linear-gradient(to right, rgba(2, 8, 23, 0.88) 0%, rgba(2, 8, 23, 0.65) 55%, rgba(2, 8, 23, 0.45) 100%),
+    url("ucl-bg.jpg") !important;
+  background-size: 135% auto !important;
+  background-position: right center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Semi-transparent glass effect so season cards let the glowing starball shine through */
+body > table[width="92%"] > tbody > tr > td > table {
+  background-color: rgba(8, 21, 51, 0.82) !important;
+  backdrop-filter: blur(6px);
+}
