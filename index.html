@@ -579,6 +579,636 @@
         display: block;
       }
     }
+    .year-jump-badge {
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .year-jump-badge:hover {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+.club-compare-drawer {
+      margin-top: 14px;
+    }
+
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0 18px 0;
+    }
+
+    .compare-select {
+      flex: 1 1 200px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .compare-vs-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #93c5fd;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .compare-card.leader {
+      border-color: rgba(96, 165, 250, 0.65);
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.18);
+    }
+
+    .compare-club-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .compare-club-header img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .compare-club-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .compare-club-meta {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .compare-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .compare-stat-box {
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.65);
+      text-align: center;
+    }
+
+    .compare-stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    .compare-stat-label {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .compare-years-wrap {
+      line-height: 1.8;
+    }
+.ucl-trivia-drawer {
+      margin-top: 14px;
+    }
+
+    .trivia-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+
+    .trivia-score-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .trivia-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .trivia-question-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+
+    .trivia-category {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      margin-bottom: 6px;
+    }
+
+    .trivia-prompt {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .trivia-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .trivia-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trivia-option-btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .trivia-option-btn:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background: rgba(37, 99, 235, 0.25);
+      color: #ffffff;
+    }
+
+    .trivia-option-btn.correct {
+      background: rgba(22, 163, 74, 0.28);
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+
+    .trivia-option-btn.wrong {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
+    .trivia-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      min-height: 36px;
+    }
+
+    .trivia-feedback {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .trivia-next-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid #60a5fa;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .trivia-next-btn:hover {
+      background: #1d4ed8;
+    }
+.blind-rank-drawer {
+      margin-top: 14px;
+    }
+
+    .blind-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 16px 0;
+    }
+
+    .blind-mode-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .blind-reset-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .blind-reset-btn:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .blind-current-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .blind-step-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      margin-bottom: 6px;
+    }
+
+    .blind-pick-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .blind-pick-hint {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .blind-slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .blind-slots-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .blind-slot-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.78);
+      color: #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .blind-slot-btn:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background: rgba(37, 99, 235, 0.22);
+    }
+
+    .blind-slot-btn:disabled {
+      cursor: default;
+    }
+
+    .blind-slot-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .blind-slot-label {
+      flex: 1;
+      color: #94a3b8;
+    }
+
+    .blind-slot-btn.filled .blind-slot-label {
+      color: #f8fafc;
+    }
+
+    .blind-slot-stat {
+      font-size: 12px;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .blind-slot-btn.perfect {
+      border-color: #4ade80;
+      background: rgba(22, 163, 74, 0.2);
+    }
+.search-empty-state {
+      display: none;
+      margin: 24px auto;
+      padding: 28px 20px;
+      max-width: 560px;
+      text-align: center;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px dashed rgba(96, 165, 250, 0.45);
+      color: #e2e8f0;
+    }
+
+    .search-empty-state.visible {
+      display: block;
+    }
+
+    .search-empty-icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .search-empty-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .search-empty-query {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .search-empty-reset-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid #60a5fa;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .search-empty-reset-btn:hover {
+      background: #1d4ed8;
+    }
+.search-suggestions-box {
+      margin: 14px 0 18px 0;
+    }
+
+    .search-suggestions-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+
+    .search-suggestions-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .search-suggestion-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .search-suggestion-chip:hover {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+/* Iconic UCL Finals & Comebacks Hub */
+    .iconic-finals-section {
+      margin: 42px 0;
+    }
+
+    .finals-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .finals-filter-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(15, 23, 42, 0.78);
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .finals-filter-btn:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .finals-filter-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .iconic-finals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .final-moment-card {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.85));
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .final-moment-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(96, 165, 250, 0.6);
+    }
+
+    .final-moment-card.hidden-by-filter {
+      display: none !important;
+    }
+
+    .final-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .final-year-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .final-tag-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .final-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 4px 0 6px;
+    }
+
+    .final-scoreline {
+      font-size: 14px;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 6px;
+    }
+
+    .final-venue {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .final-story-preview {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .final-relive-details {
+      display: none;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .final-relive-details.open {
+      display: block;
+    }
+
+    .final-relive-btn {
+      align-self: flex-start;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      background: rgba(30, 41, 59, 0.9);
+      color: #93c5fd;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .final-relive-btn:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body id="top">
@@ -600,6 +1230,11 @@
       <img src="ucl-logo.jpg" alt="UEFA Champions League Emblem" class="hero-logo" onerror="this.style.display='none'">
       <h1>UEFA Champions League Archive</h1>
       <p>European Cup and UEFA Champions League history from 1956 to 2026, eras, and all-time leaderboards.</p>
+<div style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:5px 14px; border-radius:999px; background:rgba(30,41,59,0.78); border:1px solid rgba(96,165,250,0.4); color:#cbd5e1; font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">
+  <span style="color:#60a5fa;">EDITION #31</span>
+  <span style="opacity:0.45;">•</span>
+  <span><a href="https://www.instagram.com/vaishakharrr/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(96, 165, 250, 0.6);">ARCHIVED BY VAISHAKH</a></span>
+</div>
     </header>
 <div class="archive-search-wrap">
       <input
@@ -680,7 +1315,16 @@
         </a>
       </div>
     </section>
-
+<section id="iconicFinalsSection" class="iconic-finals-section">
+      <h2 class="section-title">Iconic UCL Finals &amp; Miracle Comebacks</h2>
+      <div class="finals-filter-bar" id="finalsFilterBar">
+        <button type="button" class="finals-filter-btn active" data-cat="all">All Classics (8)</button>
+        <button type="button" class="finals-filter-btn" data-cat="comeback">Miracle Comebacks</button>
+        <button type="button" class="finals-filter-btn" data-cat="thriller">Goal Thrillers</button>
+        <button type="button" class="finals-filter-btn" data-cat="modern">Modern Classics</button>
+      </div>
+      <div class="iconic-finals-grid" id="iconicFinalsGrid"></div>
+    </section>
     <section class="leaderboards-section">
       <h2 class="section-title">All-Time Leaderboards</h2>
 
@@ -1165,7 +1809,13 @@
     </section>
 
     <footer class="site-footer">
-      UEFA Champions League Archive (1956–2026)
+     <footer style="text-align:center; padding: 28px 16px 36px; color: #94a3b8; font-size: 0.9rem;">
+  <div>UEFA Champions League Archive (1956–2026)</div>
+  <div style="margin-top: 8px; font-size: 0.85rem; color: #cbd5e1;">
+    Curated &amp; Built by <a href="https://www.instagram.com/vaishakharrr/" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 700; text-decoration: none; border-bottom: 1px dashed rgba(96, 165, 250, 0.55);">Vaishakh</a>
+    <span style="display:inline-block; margin-left:6px; padding:2px 9px; border-radius:999px; background:rgba(37,99,235,0.22); border:1px solid rgba(96,165,250,0.45); color:#93c5fd; font-weight:700; font-size:0.78rem;">#31</span>
+  </div>
+</footer>
     </footer>
   </div>
 
@@ -1713,6 +2363,897 @@
       filterArchive("");
       input.focus();
     }
-  </script>
+function getEraFileForYear(year) {
+      if (year >= 1956 && year <= 1966) return "1956-1966.html";
+      if (year >= 1967 && year <= 1977) return "1967-1977.html";
+      if (year >= 1978 && year <= 1988) return "1978-1988.html";
+      if (year >= 1989 && year <= 1999) return "1989-1999.html";
+      if (year >= 2000 && year <= 2010) return "2000-2010.html";
+      if (year >= 2011 && year <= 2021) return "2011-2021.html";
+      if (year >= 2022 && year <= 2026) return "2022-2026.html";
+      return null;
+    }
+
+    function linkifyWinningYears() {
+      const firstDrawer = document.querySelector(".leaderboards-section .leaderboard-drawer");
+      if (!firstDrawer) return;
+
+      const rows = firstDrawer.querySelectorAll("tbody tr");
+      rows.forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        const yearsCell = cells[cells.length - 1];
+        if (!yearsCell) return;
+
+        yearsCell.innerHTML = yearsCell.textContent.replace(/\b(19\d{2}|20\d{2})\b/g, function (match) {
+          const yearNum = parseInt(match, 10);
+          const eraFile = getEraFileForYear(yearNum);
+          if (!eraFile) return match;
+          return (
+            '<a href="' +
+            eraFile +
+            "#final-" +
+            match +
+            '" class="year-jump-badge" title="Jump to ' +
+            match +
+            ' Final">' +
+            match +
+            "</a>"
+          );
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", linkifyWinningYears);
+function initClubCompareMode() {
+      const leaderboardsSection = document.querySelector(".leaderboards-section");
+      const firstDrawer = leaderboardsSection ? leaderboardsSection.querySelector(".leaderboard-drawer") : null;
+      if (!leaderboardsSection || !firstDrawer) return;
+
+      const clubs = [];
+      firstDrawer.querySelectorAll("tbody tr").forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 5) return;
+
+        const nameEl = cells[1].querySelector("strong");
+        const imgEl = cells[1].querySelector("img");
+        const name = nameEl ? nameEl.textContent.trim() : cells[1].textContent.trim();
+        const crest = imgEl ? imgEl.getAttribute("src") : "";
+        const country = cells[2].textContent.trim();
+        const titles = parseInt(cells[3].textContent.trim(), 10) || 0;
+        const yearsHTML = cells[4].innerHTML;
+        const years = (cells[4].textContent.match(/\b(19\d{2}|20\d{2})\b/g) || []).map(Number);
+
+        clubs.push({
+          name: name,
+          crest: crest,
+          country: country,
+          titles: titles,
+          yearsHTML: yearsHTML,
+          firstYear: years.length ? Math.min.apply(null, years) : "-",
+          latestYear: years.length ? Math.max.apply(null, years) : "-"
+        });
+      });
+
+      if (clubs.length < 2) return;
+
+      const drawer = document.createElement("details");
+      drawer.className = "leaderboard-drawer club-compare-drawer";
+      drawer.innerHTML =
+        '<summary class="leaderboard-summary">' +
+        '<span>⚔️ Club Head-to-Head Compare</span>' +
+        '<span class="leaderboard-meta">Side-by-Side Titles &amp; Eras</span>' +
+        "</summary>" +
+        '<div class="leaderboard-content">' +
+        '<div class="compare-controls">' +
+        '<select id="compareClubA" class="compare-select" aria-label="Select first club"></select>' +
+        '<span class="compare-vs-badge">VS</span>' +
+        '<select id="compareClubB" class="compare-select" aria-label="Select second club"></select>' +
+        "</div>" +
+        '<div id="compareResultGrid" class="compare-grid"></div>' +
+        "</div>";
+
+     const interactiveSection = getOrCreateInteractiveSection();
+if (interactiveSection) interactiveSection.appendChild(drawer);
+
+      const selectA = drawer.querySelector("#compareClubA");
+      const selectB = drawer.querySelector("#compareClubB");
+      const grid = drawer.querySelector("#compareResultGrid");
+
+      clubs.forEach(function (club, idx) {
+        const optA = new Option(club.name + " (" + club.titles + ")", idx);
+        const optB = new Option(club.name + " (" + club.titles + ")", idx);
+        selectA.add(optA);
+        selectB.add(optB);
+      });
+
+      selectA.value = "0";
+      selectB.value = "1";
+
+      function buildCard(club, isLeader) {
+        const crestTag = club.crest ? '<img src="' + club.crest + '" alt="' + club.name + ' crest">' : "";
+        return (
+          '<div class="compare-card' + (isLeader ? " leader" : "") + '">' +
+          '<div class="compare-club-header">' +
+          crestTag +
+          '<div><div class="compare-club-name">' + club.name + "</div>" +
+          '<div class="compare-club-meta">' + club.country + (isLeader ? " • Title Leader" : "") + "</div></div>" +
+          "</div>" +
+          '<div class="compare-stats">' +
+          '<div class="compare-stat-box"><div class="compare-stat-value">' + club.titles + '</div><div class="compare-stat-label">Titles</div></div>' +
+          '<div class="compare-stat-box"><div class="compare-stat-value">' + club.firstYear + '</div><div class="compare-stat-label">First Trophy</div></div>' +
+          '<div class="compare-stat-box"><div class="compare-stat-value">' + club.latestYear + '</div><div class="compare-stat-label">Latest Trophy</div></div>' +
+          "</div>" +
+          '<div class="compare-years-wrap">' + club.yearsHTML + "</div>" +
+          "</div>"
+        );
+      }
+
+      function renderComparison() {
+        const clubA = clubs[parseInt(selectA.value, 10)];
+        const clubB = clubs[parseInt(selectB.value, 10)];
+        if (!clubA || !clubB) return;
+
+        grid.innerHTML =
+          buildCard(clubA, clubA.titles > clubB.titles) +
+          buildCard(clubB, clubB.titles > clubA.titles);
+      }
+
+      selectA.addEventListener("change", renderComparison);
+      selectB.addEventListener("change", renderComparison);
+      renderComparison();
+    }
+function initUclTriviaGame() {
+      const leaderboardsSection = document.querySelector(".leaderboards-section");
+      const drawers = leaderboardsSection ? leaderboardsSection.querySelectorAll(".leaderboard-drawer") : [];
+      if (!leaderboardsSection || drawers.length < 4) return;
+
+      const winnersByYear = [];
+      const allClubs = [];
+      drawers[0].querySelectorAll("tbody tr").forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 5) return;
+        const nameEl = cells[1].querySelector("strong");
+        const club = nameEl ? nameEl.textContent.trim() : cells[1].textContent.trim();
+        allClubs.push(club);
+        const years = cells[4].textContent.match(/\b(19\d{2}|20\d{2})\b/g) || [];
+        years.forEach(function (yr) {
+          winnersByYear.push({ year: yr, club: club });
+        });
+      });
+
+      const scorers = [];
+      drawers[1].querySelectorAll("tbody tr").forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 4) return;
+        scorers.push({
+          player: cells[1].textContent.trim(),
+          goals: cells[3].textContent.trim()
+        });
+      });
+
+      const managers = [];
+      drawers[3].querySelectorAll("tbody tr").forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 5) return;
+        managers.push({
+          manager: cells[1].textContent.trim(),
+          clubs: cells[2].textContent.trim(),
+          titles: cells[3].textContent.trim()
+        });
+      });
+
+      if (!winnersByYear.length || allClubs.length < 4) return;
+
+      const triviaDrawer = document.createElement("details");
+      triviaDrawer.className = "leaderboard-drawer ucl-trivia-drawer";
+      triviaDrawer.innerHTML =
+        '<summary class="leaderboard-summary">' +
+        '<span>🎮 UCL Archive Trivia Challenge</span>' +
+        '<span class="leaderboard-meta">71 Finals • Scorers • Managers</span>' +
+        "</summary>" +
+        '<div class="leaderboard-content">' +
+        '<div class="trivia-header-bar">' +
+        '<div class="trivia-score-pills">' +
+        '<span id="triviaScorePill" class="trivia-pill">Score: 0 / 0</span>' +
+        '<span id="triviaStreakPill" class="trivia-pill">Streak: 0 🔥</span>' +
+        "</div>" +
+        "</div>" +
+        '<div class="trivia-question-card">' +
+        '<div id="triviaCategory" class="trivia-category"></div>' +
+        '<div id="triviaPrompt" class="trivia-prompt"></div>' +
+        '<div id="triviaOptions" class="trivia-options"></div>' +
+        '<div class="trivia-footer">' +
+        '<div id="triviaFeedback" class="trivia-feedback"></div>' +
+        '<button type="button" id="triviaNextBtn" class="trivia-next-btn">Next Question →</button>' +
+        "</div>" +
+        "</div>" +
+        "</div>";
+
+     const interactiveSection = getOrCreateInteractiveSection();
+if (interactiveSection) interactiveSection.appendChild(triviaDrawer);
+
+      let score = 0;
+      let total = 0;
+      let streak = 0;
+
+      const scorePill = triviaDrawer.querySelector("#triviaScorePill");
+      const streakPill = triviaDrawer.querySelector("#triviaStreakPill");
+      const categoryEl = triviaDrawer.querySelector("#triviaCategory");
+      const promptEl = triviaDrawer.querySelector("#triviaPrompt");
+      const optionsEl = triviaDrawer.querySelector("#triviaOptions");
+      const feedbackEl = triviaDrawer.querySelector("#triviaFeedback");
+      const nextBtn = triviaDrawer.querySelector("#triviaNextBtn");
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function pickDistractors(pool, correctVal, count) {
+        const filtered = Array.from(new Set(pool)).filter(function (item) {
+          return item !== correctVal;
+        });
+        return shuffle(filtered).slice(0, count);
+      }
+
+      function generateQuestion() {
+        const modes = ["finalWinner"];
+        if (scorers.length >= 4) modes.push("topScorer");
+        if (managers.length >= 4) modes.push("managerTitles");
+
+        const mode = modes[Math.floor(Math.random() * modes.length)];
+
+        if (mode === "topScorer") {
+          const item = scorers[Math.floor(Math.random() * scorers.length)];
+          const distractors = pickDistractors(
+            scorers.map(function (s) { return s.player; }),
+            item.player,
+            3
+          );
+          return {
+            category: "All-Time Goal Scorers",
+            prompt: "Which player has scored " + item.goals + " UEFA Champions League goals?",
+            correct: item.player,
+            options: shuffle([item.player].concat(distractors)),
+            extraHTML: ""
+          };
+        }
+
+        if (mode === "managerTitles") {
+          const item = managers[Math.floor(Math.random() * managers.length)];
+          const distractors = pickDistractors(
+            managers.map(function (m) { return m.manager; }),
+            item.manager,
+            3
+          );
+          return {
+            category: "Iconic Managers",
+            prompt: "Which manager won " + item.titles + " titles with " + item.clubs + "?",
+            correct: item.manager,
+            options: shuffle([item.manager].concat(distractors)),
+            extraHTML: ""
+          };
+        }
+
+        const entry = winnersByYear[Math.floor(Math.random() * winnersByYear.length)];
+        const distractors = pickDistractors(allClubs, entry.club, 3);
+        const eraFile = getEraFileForYear(parseInt(entry.year, 10));
+        const jumpLink = eraFile
+          ? ' <a href="' + eraFile + "#final-" + entry.year + '" class="year-jump-badge">Inspect ' + entry.year + " Final →</a>"
+          : "";
+
+        return {
+          category: "71 Finals Archive",
+          prompt: "Which club won the European Cup / UEFA Champions League final in " + entry.year + "?",
+          correct: entry.club,
+          options: shuffle([entry.club].concat(distractors)),
+          extraHTML: jumpLink
+        };
+      }
+
+      function renderQuestion() {
+        const q = generateQuestion();
+        categoryEl.textContent = q.category;
+        promptEl.textContent = q.prompt;
+        feedbackEl.innerHTML = "";
+        optionsEl.innerHTML = "";
+
+        q.options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "trivia-option-btn";
+          btn.textContent = opt;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optionsEl.querySelectorAll(".trivia-option-btn");
+            allBtns.forEach(function (b) {
+              b.disabled = true;
+              if (b.textContent === q.correct) {
+                b.classList.add("correct");
+              }
+            });
+
+            total += 1;
+            if (opt === q.correct) {
+              score += 1;
+              streak += 1;
+              feedbackEl.innerHTML = "Correct! " + q.extraHTML;
+            } else {
+              btn.classList.add("wrong");
+              streak = 0;
+              feedbackEl.innerHTML = "Answer: " + q.correct + "." + q.extraHTML;
+            }
+
+            scorePill.textContent = "Score: " + score + " / " + total;
+            streakPill.textContent = "Streak: " + streak + " 🔥";
+          });
+
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      nextBtn.addEventListener("click", renderQuestion);
+      renderQuestion();
+    }
+function getOrCreateInteractiveSection() {
+      let section = document.getElementById("interactiveArenaSection");
+      if (section) return section;
+
+      const leaderboardsSection = document.querySelector(".leaderboards-section");
+      if (!leaderboardsSection) return null;
+
+      section = document.createElement("section");
+      section.id = "interactiveArenaSection";
+      section.className = "leaderboards-section interactive-arena-section";
+      section.innerHTML =
+        '<div class="section-header" style="margin-top: 36px; margin-bottom: 16px;">' +
+        '<h2 style="margin: 0; font-size: 1.55rem; color: #f8fafc;">Interactive Arena</h2>' +
+        '<p style="margin: 6px 0 0 0; color: #94a3b8; font-size: 0.95rem;">Compare clubs head-to-head and test your Champions League archive knowledge</p>' +
+        "</div>";
+
+      leaderboardsSection.insertAdjacentElement("afterend", section);
+      return section;
+    }
+function initBlindRankingGame() {
+      const interactiveSection = getOrCreateInteractiveSection();
+      const leaderboardsSection = document.querySelector(".leaderboards-section");
+      const drawers = leaderboardsSection ? leaderboardsSection.querySelectorAll(".leaderboard-drawer") : [];
+      if (!interactiveSection || drawers.length < 3) return;
+
+      const pools = {
+        clubs: [],
+        scorers: [],
+        assists: []
+      };
+
+      drawers[0].querySelectorAll("tbody tr").forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 4) return;
+        const nameEl = cells[1].querySelector("strong");
+        const name = nameEl ? nameEl.textContent.trim() : cells[1].textContent.trim();
+        const val = parseInt(cells[3].textContent.trim(), 10) || 0;
+        pools.clubs.push({ name: name, stat: val, unit: val === 1 ? "title" : "titles" });
+      });
+
+      drawers[1].querySelectorAll("tbody tr").forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 4) return;
+        const name = cells[1].textContent.trim();
+        const val = parseInt(cells[3].textContent.trim(), 10) || 0;
+        pools.scorers.push({ name: name, stat: val, unit: "goals" });
+      });
+
+      drawers[2].querySelectorAll("tbody tr").forEach(function (row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 4) return;
+        const name = cells[1].textContent.trim();
+        const val = parseInt(cells[3].textContent.trim(), 10) || 0;
+        pools.assists.push({ name: name, stat: val, unit: "assists" });
+      });
+
+      if (pools.clubs.length < 10) return;
+
+      const drawer = document.createElement("details");
+      drawer.className = "leaderboard-drawer blind-rank-drawer";
+      drawer.innerHTML =
+        '<summary class="leaderboard-summary">' +
+        '<span>📊 Blind Top-10 Ranking Challenge</span>' +
+        '<span class="leaderboard-meta">Rank 10 Picks Without Peeking Ahead</span>' +
+        "</summary>" +
+        '<div class="leaderboard-content">' +
+        '<div class="blind-controls">' +
+        '<select id="blindModeSelect" class="blind-mode-select" aria-label="Choose ranking category">' +
+        '<option value="clubs">Clubs by UCL Titles</option>' +
+        '<option value="scorers">All-Time Top Goal Scorers</option>' +
+        '<option value="assists">All-Time Assist Leaders</option>' +
+        "</select>" +
+        '<button type="button" id="blindResetBtn" class="blind-reset-btn">New 10-Pick Board ↻</button>' +
+        "</div>" +
+        '<div id="blindCurrentCard" class="blind-current-card"></div>' +
+        '<div id="blindSlotsGrid" class="blind-slots-grid"></div>' +
+        "</div>";
+
+      interactiveSection.appendChild(drawer);
+
+      const modeSelect = drawer.querySelector("#blindModeSelect");
+      const resetBtn = drawer.querySelector("#blindResetBtn");
+      const currentCard = drawer.querySelector("#blindCurrentCard");
+      const slotsGrid = drawer.querySelector("#blindSlotsGrid");
+
+      let queue = [];
+      let placed = new Array(10).fill(null);
+      let currentIndex = 0;
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function startNewRound() {
+        const chosenPool = pools[modeSelect.value] || pools.clubs;
+        queue = shuffle(chosenPool).slice(0, 10);
+        placed = new Array(10).fill(null);
+        currentIndex = 0;
+        renderBoard();
+      }
+
+      function renderBoard() {
+        const isDone = currentIndex >= 10;
+
+        // Compute true rank among the 10 drawn items when finished
+        let sortedByStat = [];
+        if (isDone) {
+          sortedByStat = queue.slice().sort(function (a, b) {
+            return b.stat - a.stat;
+          });
+        }
+
+        if (!isDone) {
+          const item = queue[currentIndex];
+          currentCard.innerHTML =
+            '<div class="blind-step-label">Pick ' + (currentIndex + 1) + " of 10 • Lock a Slot Below</div>" +
+            '<div class="blind-pick-name">' + item.name + "</div>" +
+            '<div class="blind-pick-hint">Click an open rank (#1 = highest) before seeing the next pick</div>';
+        } else {
+          let exactHits = 0;
+          for (let i = 0; i < 10; i++) {
+            const actualRank = sortedByStat.findIndex(function (x) {
+              return x.name === placed[i].name;
+            });
+            if (actualRank === i) exactHits += 1;
+          }
+          currentCard.innerHTML =
+            '<div class="blind-step-label">Board Complete!</div>' +
+            '<div class="blind-pick-name">Exact Slot Hits: ' + exactHits + " / 10</div>" +
+            '<div class="blind-pick-hint">Green borders mark exact stat-order matches • Stats revealed below</div>';
+        }
+
+        slotsGrid.innerHTML = "";
+        for (let i = 0; i < 10; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "blind-slot-btn" + (placed[i] ? " filled" : "");
+          btn.disabled = Boolean(placed[i]) || isDone;
+
+          let statText = "";
+          if (isDone && placed[i]) {
+            const actualRank = sortedByStat.findIndex(function (x) {
+              return x.name === placed[i].name;
+            }) + 1;
+            if (actualRank === i + 1) {
+              btn.classList.add("perfect");
+            }
+            statText = placed[i].stat + " " + placed[i].unit + " (True #" + actualRank + ")";
+          }
+
+          btn.innerHTML =
+            '<span class="blind-slot-num">#' + (i + 1) + "</span>" +
+            '<span class="blind-slot-label">' + (placed[i] ? placed[i].name : "Empty Slot") + "</span>" +
+            (statText ? '<span class="blind-slot-stat">' + statText + "</span>" : "");
+
+          btn.addEventListener("click", function () {
+            if (placed[i] || currentIndex >= 10) return;
+            placed[i] = queue[currentIndex];
+            currentIndex += 1;
+            renderBoard();
+          });
+
+          slotsGrid.appendChild(btn);
+        }
+      }
+
+      modeSelect.addEventListener("change", startNewRound);
+      resetBtn.addEventListener("click", startNewRound);
+      startNewRound();
+    }
+function initSearchEmptyState() {
+      const searchInput = document.querySelector('input[type="search"], input[placeholder*="Search" i], #searchInput');
+      if (!searchInput) return;
+
+      const leaderboardsSection = document.querySelector(".leaderboards-section");
+      const targetContainer = leaderboardsSection || document.querySelector("main") || document.body;
+
+      // Gather all searchable names & years from the leaderboard tables for smart suggestions
+      const archiveTermsSet = new Set([
+        "Real Madrid",
+        "AC Milan",
+        "Bayern Munich",
+        "Liverpool",
+        "Barcelona",
+        "Cristiano Ronaldo",
+        "Lionel Messi",
+        "Carlo Ancelotti",
+        "Zinedine Zidane",
+        "1999",
+        "2005",
+        "2012",
+        "2024"
+      ]);
+
+      if (leaderboardsSection) {
+        leaderboardsSection.querySelectorAll("tbody tr").forEach(function (row) {
+          const cells = row.querySelectorAll("td");
+          if (cells.length >= 2) {
+            const strongEl = cells[1].querySelector("strong");
+            const rawName = (strongEl ? strongEl.textContent : cells[1].textContent).trim();
+            if (rawName && rawName.length > 2) archiveTermsSet.add(rawName);
+          }
+        });
+      }
+      const archiveTerms = Array.from(archiveTermsSet);
+      const fallbackSuggestions = ["Real Madrid", "Cristiano Ronaldo", "Barcelona", "Carlo Ancelotti", "1999", "2005"];
+
+      function editDistance(a, b) {
+        const s = a.toLowerCase();
+        const t = b.toLowerCase();
+        const dp = Array.from({ length: s.length + 1 }, function (_, i) { return i; });
+        for (let j = 1; j <= t.length; j++) {
+          let prev = dp[0];
+          dp[0] = j;
+          for (let i = 1; i <= s.length; i++) {
+            const temp = dp[i];
+            dp[i] = s[i - 1] === t[j - 1]
+              ? prev
+              : 1 + Math.min(prev, dp[i], dp[i - 1]);
+            prev = temp;
+          }
+        }
+        return dp[s.length];
+      }
+
+      function getSmartSuggestions(query) {
+        const q = query.toLowerCase().trim();
+        if (!q) return { isFuzzy: false, items: fallbackSuggestions };
+
+        const scored = archiveTerms
+          .map(function (term) {
+            const lower = term.toLowerCase();
+            const words = lower.split(/\s+/);
+            const bestWordDist = Math.min.apply(
+              null,
+              [editDistance(q, lower)].concat(words.map(function (w) { return editDistance(q, w); }))
+            );
+            const prefixBonus = words.some(function (w) { return w.startsWith(q.slice(0, 2)); }) ? -1 : 0;
+            return { term: term, score: bestWordDist + prefixBonus };
+          })
+          .filter(function (entry) {
+            return entry.score <= Math.max(2, Math.floor(q.length * 0.45));
+          })
+          .sort(function (a, b) { return a.score - b.score; })
+          .slice(0, 5)
+          .map(function (entry) { return entry.term; });
+
+        if (scored.length > 0) {
+          return { isFuzzy: true, items: scored };
+        }
+        return { isFuzzy: false, items: fallbackSuggestions };
+      }
+
+      const emptyCard = document.createElement("div");
+      emptyCard.id = "searchEmptyState";
+      emptyCard.className = "search-empty-state";
+      emptyCard.innerHTML =
+        '<div class="search-empty-icon">🔍</div>' +
+        '<div class="search-empty-title">No matching eras, clubs, players, or managers found</div>' +
+        '<div id="searchEmptyQueryText" class="search-empty-query"></div>' +
+        '<div class="search-suggestions-box">' +
+        '<div id="searchSuggestionsLabel" class="search-suggestions-label">Try Searching For</div>' +
+        '<div id="searchSuggestionsPills" class="search-suggestions-pills"></div>' +
+        "</div>" +
+        '<button type="button" id="searchEmptyResetBtn" class="search-empty-reset-btn">Reset Search</button>';
+
+      if (leaderboardsSection) {
+        leaderboardsSection.insertAdjacentElement("beforebegin", emptyCard);
+      } else {
+        targetContainer.appendChild(emptyCard);
+      }
+
+      const queryTextEl = emptyCard.querySelector("#searchEmptyQueryText");
+      const suggestionsLabelEl = emptyCard.querySelector("#searchSuggestionsLabel");
+      const suggestionsPillsEl = emptyCard.querySelector("#searchSuggestionsPills");
+      const resetBtn = emptyCard.querySelector("#searchEmptyResetBtn");
+
+  const secretAliasMap = {
+        "GOAT": "Lionel Messi",
+        "SHARKY": "Manchester City"
+      };
+
+      function applySuggestion(term) {
+        const mappedQuery = secretAliasMap[term] || term;
+        searchInput.value = mappedQuery;
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        emptyCard.classList.remove("visible");
+        searchInput.focus();
+      }
+
+      function renderSuggestions(query, customItems, customLabel) {
+        if (customItems) {
+          suggestionsLabelEl.textContent = customLabel || "Curator Picks";
+          suggestionsPillsEl.innerHTML = "";
+          customItems.forEach(function (term) {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "search-suggestion-chip";
+            chip.textContent = term;
+            chip.addEventListener("click", function () {
+              applySuggestion(term);
+            });
+            suggestionsPillsEl.appendChild(chip);
+          });
+          return;
+        }
+
+        const result = getSmartSuggestions(query);
+        suggestionsLabelEl.textContent = result.isFuzzy ? "Did You Mean?" : "Popular Archive Searches";
+        suggestionsPillsEl.innerHTML = "";
+        result.items.forEach(function (term) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "search-suggestion-chip";
+          chip.textContent = term;
+          chip.addEventListener("click", function () {
+            applySuggestion(term);
+          });
+          suggestionsPillsEl.appendChild(chip);
+        });
+      }
+
+      function isActuallyVisible(el) {
+        return el && el.offsetParent !== null;
+      }
+
+      function checkMatches() {
+        const q = searchInput.value.trim();
+        if (!q) {
+          emptyCard.classList.remove("visible");
+          return;
+        }
+
+        const lowerQ = q.toLowerCase();
+        if (lowerQ === "31" || lowerQ === "vaishakh") {
+          queryTextEl.textContent = "You unlocked Vaishakh's #31 Archive Signature.";
+          renderSuggestions(q, ["GOAT", "SHARKY"], "Popular Archive Searches");
+          emptyCard.classList.add("visible");
+          return;
+        }
+
+        const pageText = document.body.innerText || "";
+        const zeroBannerShown = /Showing\s+0\s+eras\s+and\s+0\s+leaderboard\s+rows/i.test(pageText);
+
+        const eraCards = Array.from(document.querySelectorAll(".era-card, .timeline-card, main a[href$='.html']"))
+          .filter(function (el) {
+            return !el.closest("nav") && !el.closest("header") && !el.closest("#interactiveArenaSection");
+          });
+
+        const statRows = leaderboardsSection
+          ? Array.from(leaderboardsSection.querySelectorAll("tbody tr"))
+          : [];
+
+        const visibleCards = eraCards.filter(isActuallyVisible).length;
+        const visibleRows = statRows.filter(isActuallyVisible).length;
+
+        if (zeroBannerShown || (visibleCards === 0 && visibleRows === 0)) {
+          queryTextEl.textContent = 'No archive entries matched "' + q + '".';
+          renderSuggestions(q);
+          emptyCard.classList.add("visible");
+        } else {
+          emptyCard.classList.remove("visible");
+        }
+      }
+
+      resetBtn.addEventListener("click", function () {
+        const existingClearBtn = Array.from(document.querySelectorAll("button")).find(function (b) {
+          return b !== resetBtn && b.textContent.trim().toLowerCase() === "clear";
+        });
+        if (existingClearBtn) {
+          existingClearBtn.click();
+        } else {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        emptyCard.classList.remove("visible");
+        searchInput.focus();
+      });
+
+      searchInput.addEventListener("input", function () {
+        setTimeout(checkMatches, 0);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+        if (e.key === "/" && !isTyping) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+          emptyCard.classList.remove("visible");
+        }
+      });
+    }
+
+function initIconicFinalsHub() {
+      const grid = document.getElementById("iconicFinalsGrid");
+      const filterBar = document.getElementById("finalsFilterBar");
+      if (!grid || !filterBar) return;
+
+      const iconicFinalsData = [
+        {
+          year: "2005",
+          category: "comeback",
+          tag: "Miracle Comeback",
+          title: "The Miracle of Istanbul",
+          scoreline: "AC Milan 3–3 Liverpool (Liverpool win 3–2 on pens)",
+          venue: "Atatürk Olympic Stadium, Istanbul",
+          summary: "Down 3–0 at halftime to Ancelotti's stacked Milan side, Liverpool scored three goals in six second-half minutes before Jerzy Dudek's double save won it on penalties.",
+          details: "Scorers: Maldini (1'), Crespo (39', 44') | Gerrard (54'), Šmicer (56'), Xabi Alonso (60'). Captain Steven Gerrard sparked the comeback with a looping header, and Dudek's 'spaghetti legs' routine denied Pirlo and Shevchenko in the shootout."
+        },
+        {
+          year: "1999",
+          category: "comeback",
+          tag: "Stoppage-Time Shock",
+          title: "Treble Sealed in 102 Seconds",
+          scoreline: "Manchester United 2–1 Bayern Munich",
+          venue: "Camp Nou, Barcelona",
+          summary: "Trailing since the 6th minute and outplayed for 90 minutes, United flipped the final in injury time through substitutes Teddy Sheringham and Ole Gunnar Solskjær.",
+          details: "Scorers: Basler (6') | Sheringham (90+1'), Solskjær (90+3'). Two David Beckham corners in stoppage time turned Bayern's ribbons on the trophy into Manchester United's historic Continental Treble."
+        },
+        {
+          year: "1960",
+          category: "thriller",
+          tag: "All-Time Goal Fest",
+          title: "The Hampden Park Masterpiece",
+          scoreline: "Real Madrid 7–3 Eintracht Frankfurt",
+          venue: "Hampden Park, Glasgow • Attendance: 127,621",
+          summary: "Widely hailed as the greatest European Cup final ever played, featuring a Ferenc Puskás four-goal haul and an Alfredo Di Stéfano hat-trick.",
+          details: "Scorers: Di Stéfano (27', 30', 73'), Puskás (45+1', 56' pen, 60', 71') | Kreß (18'), Stein (72', 75'). Real Madrid captured their fifth consecutive European Crown in front of over 127,000 fans."
+        },
+        {
+          year: "2014",
+          category: "comeback",
+          tag: "La Décima Drama",
+          title: "92:48 in Lisbon",
+          scoreline: "Real Madrid 4–1 Atlético Madrid (AET)",
+          venue: "Estádio da Luz, Lisbon",
+          summary: "Seconds away from losing to city rivals Atlético, Sergio Ramos powered home Luka Modrić's 93rd-minute corner before Madrid ran riot in extra time.",
+          details: "Scorers: Godín (36') | Ramos (90+3'), Bale (110'), Marcelo (118'), Ronaldo (120' pen). Delivered Real Madrid's long-awaited 10th European Cup after a 12-year wait."
+        },
+        {
+          year: "2012",
+          category: "comeback",
+          tag: "Finale Dahoam",
+          title: "Drogba's Munich Redemption",
+          scoreline: "Bayern Munich 1–1 Chelsea (Chelsea win 4–3 on pens)",
+          venue: "Allianz Arena, Munich",
+          summary: "Playing in Bayern's own stadium with four starters suspended, Chelsea survived wave after wave before Didier Drogba headed an 88th-minute equalizer and buried the winning penalty.",
+          details: "Scorers: Müller (83') | Drogba (88'). Petr Čech saved an extra-time penalty from Arjen Robben and two more in the shootout to hand London its first European Cup."
+        },
+        {
+          year: "2008",
+          category: "modern",
+          tag: "All-English Rain Classic",
+          title: "Midnight Shootout in Moscow",
+          scoreline: "Manchester United 1–1 Chelsea (United win 6–5 on pens)",
+          venue: "Luzhniki Stadium, Moscow",
+          summary: "Cristiano Ronaldo's towering header was canceled out by Frank Lampard in pouring rain, setting up a nerve-shredding sudden-death shootout.",
+          details: "Scorers: Ronaldo (26') | Lampard (45'). After John Terry slipped on the wet turf with the winning kick at his feet, Edwin van der Sar denied Nicolas Anelka to seal United's third crown."
+        },
+        {
+          year: "2022",
+          category: "modern",
+          tag: "Goalkeeping Masterclass",
+          title: "Courtois's Wall in Paris",
+          scoreline: "Liverpool 0–1 Real Madrid",
+          venue: "Stade de France, Saint-Denis",
+          summary: "Under relentless Liverpool pressure (24 shots), Thibaut Courtois produced a record 9 final saves while Vinícius Júnior tapped in Madrid's decisive counterattack.",
+          details: "Scorer: Vinícius Júnior (59'). Capped Real Madrid's miraculous 2021–22 knockout run past PSG, Chelsea, Manchester City, and Liverpool for title #14."
+        },
+        {
+          year: "2023",
+          category: "modern",
+          tag: "Treble Completed",
+          title: "Rodri Crowns City's Treble",
+          scoreline: "Manchester City 1–0 Inter Milan",
+          venue: "Atatürk Olympic Stadium, Istanbul",
+          summary: "In a tense tactical chess match where Kevin De Bruyne exited injured early, Rodri's composed 68th-minute side-foot strike secured City's maiden UCL title.",
+          details: "Scorer: Rodri (68'). Ederson's late point-blank reflex stops against Lautaro Martínez and Romelu Lukaku preserved Pep Guardiola's historic Treble."
+        }
+      ];
+
+      let activeCat = "all";
+
+      function renderCards() {
+        grid.innerHTML = "";
+        iconicFinalsData.forEach(function (item, idx) {
+          if (activeCat !== "all" && item.category !== activeCat) return;
+
+          const card = document.createElement("article");
+          card.className = "final-moment-card";
+          card.innerHTML =
+            "<div>" +
+              '<div class="final-card-top">' +
+                '<span class="final-year-pill">' + item.year + "</span>" +
+                '<span class="final-tag-pill">' + item.tag + "</span>" +
+              "</div>" +
+              '<h3 class="final-card-title">' + item.title + "</h3>" +
+              '<div class="final-scoreline">' + item.scoreline + "</div>" +
+              '<div class="final-venue">' + item.venue + "</div>" +
+              '<p class="final-story-preview">' + item.summary + "</p>" +
+            "</div>" +
+            "<div>" +
+              '<button type="button" class="final-relive-btn" data-idx="' + idx + '">Relive Match Details &darr;</button>' +
+              '<div class="final-relive-details" id="finalDetail-' + idx + '">' + item.details + "</div>" +
+            "</div>";
+
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll(".final-relive-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const detailEl = document.getElementById("finalDetail-" + btn.dataset.idx);
+            if (!detailEl) return;
+            const isOpen = detailEl.classList.toggle("open");
+            btn.innerHTML = isOpen ? "Hide Match Details &uarr;" : "Relive Match Details &darr;";
+          });
+        });
+      }
+
+      filterBar.querySelectorAll(".finals-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBar.querySelectorAll(".finals-filter-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          activeCat = btn.dataset.cat;
+          renderCards();
+        });
+      });
+
+      renderCards();
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      linkifyWinningYears();
+      initClubCompareMode();
+      initUclTriviaGame();
+      initBlindRankingGame();
+      initSearchEmptyState();
+      initIconicFinalsHub();
+
+    });
+        </script>
 </body>
 </html>

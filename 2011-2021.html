@@ -932,6 +932,48 @@
       </td>
     </tr>
   </table>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const blocks = document.querySelectorAll("section, article, .match-card, .final-card, .era-card, tr");
 
+    blocks.forEach(function (block) {
+      const heading = block.querySelector("h2, h3, h4, .final-year, td:first-child");
+      const sourceText = heading ? heading.textContent : block.textContent;
+
+      let finalYear = null;
+
+      // 1. Check for season ranges like 1967–68, 1967-68, 1967/68, or 1999–00
+      const seasonMatch = sourceText.match(/\b(19\d{2}|20\d{2})\s*[–\-\/]\s*(\d{2}|\d{4})\b/);
+      if (seasonMatch) {
+        const startYear = parseInt(seasonMatch[1], 10);
+        finalYear = String(startYear + 1);
+      } else {
+        // 2. Fallback if a card only lists a standalone 4-digit year
+        const singleYearMatch = sourceText.match(/\b(19\d{2}|20\d{2})\b/);
+        if (singleYearMatch) {
+          finalYear = singleYearMatch[1];
+        }
+      }
+
+      if (finalYear) {
+        const targetId = "final-" + finalYear;
+        if (!document.getElementById(targetId)) {
+          block.id = targetId;
+        }
+      }
+    });
+
+    if (window.location.hash && window.location.hash.startsWith("#final-")) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("final-jump-highlight");
+        setTimeout(function () {
+          target.classList.remove("final-jump-highlight");
+        }, 2600);
+      }
+    }
+  });
+</script>
 </body>
 </html>
