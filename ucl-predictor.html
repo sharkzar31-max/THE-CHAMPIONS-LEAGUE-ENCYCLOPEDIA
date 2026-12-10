@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026/27 UCL Predictor — UEFA Champions League Archive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #0f2557 0%, #071026 55%, #040917 100%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 4rem;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 16, 38, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .top-nav a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .top-nav a:hover,
+    .top-nav a.active {
+      color: #facc15;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+    .hero-box {
+      background: linear-gradient(145deg, rgba(15, 37, 87, 0.72), rgba(10, 22, 52, 0.88));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .hero-box h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+    .hero-box p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .controls-group {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .controls-group input,
+    .controls-group select {
+      background: #0b1633;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .top-contenders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .contender-card {
+      background: linear-gradient(145deg, #0d1b3e, #162856);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+    .contender-card.rank-1 {
+      border-color: #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.14);
+    }
+    .contender-rank-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+    }
+    .contender-card.rank-1 .contender-rank-badge {
+      color: #facc15;
+    }
+    .contender-name {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0.35rem 0;
+    }
+    .contender-prob {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.1;
+    }
+    .contender-card.rank-1 .contender-prob {
+      color: #facc15;
+    }
+    .contender-meta {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+    .predictor-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(11, 22, 51, 0.9);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+    .predictor-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .predictor-table th,
+    .predictor-table td {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .predictor-table th {
+      background: rgba(15, 31, 70, 0.95);
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .predictor-table tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .prob-bar-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 160px;
+    }
+    .prob-bar-track {
+      flex: 1;
+      height: 7px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prob-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+    }
+    .path-pill {
+      font-size: 0.74rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .path-top8 { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .path-playoff { background: rgba(250, 204, 21, 0.16); color: #facc15; }
+    .path-elim { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .odds-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .model-note {
+      margin-top: 1.5rem;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      font-size: 0.86rem;
+      color: #94a3b8;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="index.html">&larr; HOME</a>
+    
+      </nav>
+
+  <main class="container">
+    <div class="hero-box">
+      <span class="hero-badge">LIVE SEASON MODEL &middot; 2026/27</span>
+      <h1>2026/27 UEFA Champions League Predictor</h1>
+      <p>
+        Algorithmic title probabilities and fractional odds across all 36 League Phase clubs &mdash; updated after <strong>Matchday 6 (Dec 10, 2026)</strong>.
+      </p>
+    </div>
+
+    <div id="topContendersGrid" class="top-contenders-grid"></div>
+
+    <div class="controls-bar">
+      <div class="controls-group">
+        <input type="text" id="predictorSearch" placeholder="Search club..." oninput="renderPredictor()" />
+        <select id="predictorZoneFilter" onchange="renderPredictor()">
+          <option value="all">All 36 Clubs</option>
+          <option value="top8">Top 8 (Direct R16)</option>
+          <option value="playoff">9th–24th (KO Play-offs)</option>
+          <option value="elim">25th–36th (Elimination Zone)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="predictor-table-wrap">
+      <table class="predictor-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Club</th>
+            <th>26/27 Table</th>
+            <th>Pts (GD)</th>
+            <th>Projected Path</th>
+            <th>Win Probability</th>
+            <th>Fractional Odds</th>
+            <th>Decimal</th>
+          </tr>
+        </thead>
+        <tbody id="predictorTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="model-note">
+      <strong>How the Model Works:</strong> Probabilities combine 2026/27 League Phase form (points &amp; goal difference), knockout pathway advantage (Top-8 direct Round of 16 entry vs. February's two-legged play-offs), and composite squad depth &amp; European pedigree ratings, normalized across all 36 clubs to total 100.0%.
+    </div>
+  </main>
+<script>
+    const API_KEY = "392b918df064463b89726080f6012e3a";
+
+    // Fallback snapshot (Matchday 6 · Dec 10, 2026) if offline, CORS-blocked, or rate-limited
+    const UCL_2026_27_FALLBACK = [
+      { name: "Real Madrid", pos: 1, pts: 18, gd: 12, pedigree: 99, eliminated: false, note: "6W-0D-0L · Unbeaten leaders" },
+      { name: "FC Barcelona", pos: 2, pts: 15, gd: 12, pedigree: 94, eliminated: false, note: "5W-0D-1L · Beat Man City 2-1" },
+      { name: "Paris Saint-Germain", pos: 3, pts: 14, gd: 15, pedigree: 93, eliminated: false, note: "4W-2D-0L · Best GD (+15)" },
+      { name: "Como 1907", pos: 4, pts: 13, gd: 14, pedigree: 62, eliminated: false, note: "4W-1D-1L · 9-1 win at Lens" },
+      { name: "Real Betis", pos: 5, pts: 13, gd: 4, pedigree: 68, eliminated: false, note: "4W-1D-1L · Top-8 contenders" },
+      { name: "Borussia Dortmund", pos: 6, pts: 13, gd: 3, pedigree: 84, eliminated: false, note: "4W-1D-1L · Beat Inter 2-1" },
+      { name: "Liverpool", pos: 7, pts: 12, gd: 6, pedigree: 92, eliminated: false, note: "4W-0D-2L · Strong home form" },
+      { name: "Sporting CP", pos: 8, pts: 11, gd: 4, pedigree: 76, eliminated: false, note: "3W-2D-1L · Holding 8th spot" },
+      { name: "Arsenal", pos: 9, pts: 11, gd: 3, pedigree: 91, eliminated: false, note: "3W-2D-1L · Just outside Top 8" },
+      { name: "Aston Villa", pos: 10, pts: 10, gd: 5, pedigree: 77, eliminated: false, note: "3W-1D-2L · Drew 1-1 vs PSG" },
+      { name: "Manchester City", pos: 11, pts: 10, gd: 4, pedigree: 95, eliminated: false, note: "3W-1D-2L · Elite knockout squad" },
+      { name: "Galatasaray", pos: 12, pts: 10, gd: 0, pedigree: 71, eliminated: false, note: "3W-1D-2L · Seeded play-off spot" },
+      { name: "Inter Milan", pos: 13, pts: 9, gd: 3, pedigree: 89, eliminated: false, note: "3W-0D-3L · 2025 finalists" },
+      { name: "FC Porto", pos: 14, pts: 9, gd: 1, pedigree: 78, eliminated: false, note: "3W-0D-3L · 3 straight wins" },
+      { name: "Club Brugge", pos: 15, pts: 9, gd: 0, pedigree: 70, eliminated: false, note: "3W-0D-3L · Beat Inter away" },
+      { name: "Villarreal", pos: 16, pts: 9, gd: -3, pedigree: 74, eliminated: false, note: "3W-0D-3L · Seeded play-off cutoff" },
+      { name: "Fenerbahçe", pos: 17, pts: 9, gd: -4, pedigree: 69, eliminated: false, note: "2W-3D-1L · Unseeded play-off" },
+      { name: "Bayern Munich", pos: 18, pts: 8, gd: 4, pedigree: 94, eliminated: false, note: "2W-2D-2L · Need strong MD7-8" },
+      { name: "Atlético Madrid", pos: 19, pts: 8, gd: 1, pedigree: 85, eliminated: false, note: "2W-2D-2L · Tough defensive unit" },
+      { name: "Manchester United", pos: 20, pts: 8, gd: 0, pedigree: 82, eliminated: false, note: "2W-2D-2L · Play-off spot" },
+      { name: "Shakhtar Donetsk", pos: 21, pts: 7, gd: 2, pedigree: 66, eliminated: false, note: "2W-1D-3L · Solid defense (5 GA)" },
+      { name: "LASK", pos: 22, pts: 7, gd: 0, pedigree: 56, eliminated: false, note: "2W-1D-3L · 12 goals scored" },
+      { name: "VfB Stuttgart", pos: 23, pts: 7, gd: 0, pedigree: 67, eliminated: false, note: "2W-1D-3L · On the bubble" },
+      { name: "Viking FK", pos: 24, pts: 7, gd: -2, pedigree: 52, eliminated: false, note: "2W-1D-3L · Final play-off spot" },
+      { name: "SSC Napoli", pos: 25, pts: 7, gd: -4, pedigree: 79, eliminated: false, note: "2W-1D-3L · Outside on GD" },
+      { name: "RB Leipzig", pos: 26, pts: 7, gd: -4, pedigree: 76, eliminated: false, note: "2W-1D-3L · Must win MD7/8" },
+      { name: "LOSC Lille", pos: 27, pts: 7, gd: -4, pedigree: 72, eliminated: false, note: "2W-1D-3L · Beat Bayern 2-1" },
+      { name: "Bodø/Glimt", pos: 28, pts: 7, gd: -8, pedigree: 60, eliminated: false, note: "2W-1D-3L · Beat Dortmund 1-0" },
+      { name: "AS Roma", pos: 29, pts: 6, gd: 2, pedigree: 76, eliminated: false, note: "1W-3D-2L · Need late surge" },
+      { name: "RC Lens", pos: 30, pts: 6, gd: -10, pedigree: 62, eliminated: false, note: "2W-0D-4L · 4 points off Top 24" },
+      { name: "PSV Eindhoven", pos: 31, pts: 5, gd: -5, pedigree: 71, eliminated: false, note: "1W-2D-3L · Drew Atleti 1-1" },
+      { name: "Slavia Prague", pos: 32, pts: 4, gd: -3, pedigree: 63, eliminated: false, note: "1W-1D-4L · Won 5-3 at Bayern" },
+      { name: "AEK Athens", pos: 33, pts: 4, gd: -7, pedigree: 57, eliminated: false, note: "1W-1D-4L · Long-shot qualifiers" },
+      { name: "Feyenoord", pos: 34, pts: 3, gd: -9, pedigree: 68, eliminated: false, note: "1W-0D-5L · Near elimination" },
+      { name: "Sabah FK", pos: 35, pts: 3, gd: -11, pedigree: 48, eliminated: false, note: "1W-0D-5L · Need 2 wins + help" },
+      { name: "Slovan Bratislava", pos: 36, pts: 0, gd: -21, pedigree: 50, eliminated: false, note: "0W-0D-6L · Virtually eliminated" }
+    ];
+
+    let liveTeams = [...UCL_2026_27_FALLBACK];
+
+    const PEDIGREE_MAP = Object.fromEntries(
+      UCL_2026_27_FALLBACK.map(t => [t.name.toLowerCase(), t.pedigree])
+    );
+
+    function getPedigree(teamName) {
+      const lower = teamName.toLowerCase();
+      for (const [key, val] of Object.entries(PEDIGREE_MAP)) {
+        if (lower.includes(key) || key.includes(lower)) return val;
+      }
+      return 68;
+    }
+
+  async function syncLiveUCLData() {
+      renderPredictor();
+
+      try {
+        const headers = { "X-Auth-Token": API_KEY };
+        const [standingsRes, matchesRes] = await Promise.all([
+          fetch("https://api.football-data.org/v4/competitions/CL/standings", { headers }),
+          fetch("https://api.football-data.org/v4/competitions/CL/matches?status=FINISHED", { headers })
+        ]);
+
+        if (!standingsRes.ok) throw new Error("API status " + standingsRes.status);
+
+        const standingsData = await standingsRes.json();
+        const matchesData = matchesRes.ok ? await matchesRes.json() : { matches: [] };
+        const table = standingsData.standings?.[0]?.table || [];
+
+        if (table.length === 36) {
+          const eliminatedClubs = new Set();
+          const koStages = ["PLAYOFFS", "LAST_16", "QUARTER_FINALS", "SEMI_FINALS", "FINAL"];
+          const koMatches = (matchesData.matches || []).filter(m => koStages.includes(m.stage));
+
+          if (koMatches.length > 0) {
+            table.forEach(r => {
+              if (r.playedGames >= 8 && r.position > 24) eliminatedClubs.add(r.team.name);
+            });
+          }
+
+          liveTeams = table.map(row => {
+            const name = row.team.shortName || row.team.name;
+            const isElim = eliminatedClubs.has(row.team.name) || (row.playedGames >= 8 && row.position > 24);
+            return {
+              name,
+              pos: row.position,
+              pts: row.points,
+              gd: row.goalDifference,
+              pedigree: getPedigree(row.team.name),
+              eliminated: isElim,
+              note: `${row.won}W-${row.draw}D-${row.lost}L · Played ${row.playedGames}`
+            };
+          });
+
+          const subtitle = document.querySelector(".hero-box p");
+          if (subtitle) {
+            const maxPlayed = Math.max(...liveTeams.map(t => parseInt(t.note.split("Played ")[1] || "6", 10)));
+            subtitle.innerHTML = `Live algorithmic title probabilities &amp; fractional odds &mdash; auto-synced through <strong>Matchday ${maxPlayed}</strong>.`;
+          }
+
+          renderPredictor();
+        }
+      } catch (err) {
+        console.warn("Using cached Matchday 6 snapshot:", err);
+      }
+    }
+    function computeTitleProbabilities(teams) {
+      const scored = teams.map(t => {
+        if (t.eliminated) return { ...t, weight: 0 };
+        const formScore = (t.pts * 3.2) + (t.gd * 0.65);
+        const pathBonus = t.pos <= 8 ? 16 : (t.pos <= 16 ? 7 : (t.pos <= 24 ? 2 : -14));
+        const pedigreeScore = Math.pow(t.pedigree / 100, 3.4) * 58;
+        const rawPower = Math.max(0.15, formScore + pathBonus + pedigreeScore);
+        const weight = Math.pow(rawPower, 3.1);
+        return { ...t, weight };
+      });
+
+      const totalWeight = scored.reduce((sum, t) => sum + t.weight, 0) || 1;
+
+      return scored
+        .map(t => {
+          const prob = t.eliminated ? 0 : (t.weight / totalWeight) * 100;
+          const decimalOdds = prob > 0 ? 100 / Math.max(prob, 0.02) : null;
+          return {
+            ...t,
+            prob,
+            decimalOdds,
+            fractionalOdds: prob > 0 ? formatFractionalOdds(decimalOdds) : "Eliminated"
+          };
+        })
+        .sort((a, b) => b.prob - a.prob)
+        .map((t, idx) => ({ ...t, predRank: idx + 1 }));
+    }
+
+    function formatFractionalOdds(decimal) {
+      const net = decimal - 1;
+      if (net < 4) return `${Math.round(net * 2)}/2`.replace("/2", net % 1 === 0 ? "/1" : "/2");
+      if (net < 15) return `${Math.round(net)}/1`;
+      if (net < 100) return `${Math.round(net / 5) * 5}/1`;
+      if (net < 1000) return `${Math.round(net / 25) * 25}/1`;
+      return `${Math.min(5000, Math.round(net / 250) * 250)}/1`;
+    }
+
+    function renderPredictor() {
+      const ranked = computeTitleProbabilities(liveTeams);
+      const search = (document.getElementById("predictorSearch")?.value || "").toLowerCase();
+      const zone = document.getElementById("predictorZoneFilter")?.value || "all";
+
+      const topGrid = document.getElementById("topContendersGrid");
+      if (topGrid) {
+        topGrid.innerHTML = ranked.slice(0, 4).map(t => `
+          <div class="contender-card rank-${t.predRank}">
+            <div class="contender-rank-badge">#${t.predRank} Title Favorite</div>
+            <div class="contender-name">${t.name}</div>
+            <div class="contender-prob">${t.prob.toFixed(1)}%</div>
+            <div class="contender-meta">
+              <span>Odds: <strong>${t.fractionalOdds}</strong></span>
+              <span>Table: #${t.pos} (${t.pts} pts)</span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const filtered = ranked.filter(t => {
+        const matchesName = t.name.toLowerCase().includes(search);
+        const matchesZone =
+          zone === "all" ||
+          (zone === "top8" && t.pos <= 8) ||
+          (zone === "playoff" && t.pos >= 9 && t.pos <= 24) ||
+          (zone === "elim" && t.pos >= 25);
+        return matchesName && matchesZone;
+      });
+
+      const tbody = document.getElementById("predictorTableBody");
+      if (tbody) {
+        const maxProb = ranked[0]?.prob || 1;
+        tbody.innerHTML = filtered.map(t => {
+          const pathLabel = t.eliminated ? "Eliminated" : (t.pos <= 8 ? "Direct R16" : (t.pos <= 24 ? "KO Play-off" : "At Risk"));
+          const pathClass = t.eliminated ? "path-elim" : (t.pos <= 8 ? "path-top8" : (t.pos <= 24 ? "path-playoff" : "path-elim"));
+          const barWidth = t.eliminated ? 0 : Math.max(2, (t.prob / maxProb) * 100);
+          const gdStr = t.gd > 0 ? `+${t.gd}` : `${t.gd}`;
+
+          return `
+            <tr>
+              <td><strong>#${t.predRank}</strong></td>
+              <td>
+                <strong>${t.name}</strong><br>
+                <small style="color:#94a3b8;">${t.note}</small>
+              </td>
+              <td>#${t.pos}</td>
+              <td><strong>${t.pts}</strong> <span style="color:#94a3b8;">(${gdStr})</span></td>
+              <td><span class="path-pill ${pathClass}">${pathLabel}</span></td>
+              <td>
+                <div class="prob-bar-cell">
+                  <span style="min-width:48px;font-weight:700;">${t.eliminated ? "0.0%" : (t.prob < 0.1 ? t.prob.toFixed(2) : t.prob.toFixed(1)) + "%"}</span>
+                  <div class="prob-bar-track"><div class="prob-bar-fill" style="width:${barWidth}%"></div></div>
+                </div>
+              </td>
+              <td><span class="odds-pill">${t.fractionalOdds}</span></td>
+              <td style="color:#94a3b8;">${!t.decimalOdds ? "—" : (t.decimalOdds > 999 ? "1000+" : t.decimalOdds.toFixed(2))}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    syncLiveUCLData();
+  </script>
+</body>
+</html>

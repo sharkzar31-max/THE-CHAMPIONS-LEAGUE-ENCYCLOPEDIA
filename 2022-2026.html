@@ -494,5 +494,32 @@
     }
   });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const targetYear = new URLSearchParams(window.location.search).get("year");
+  if (!targetYear) return;
+
+  const candidates = Array.from(document.querySelectorAll("article, section, .final-card, .match-card, .card, tr, h2, h3, h4"));
+  const matchEl = candidates.find(function (el) {
+    const txt = el.textContent || "";
+    return txt.includes(targetYear) && txt.length < 1500;
+  });
+
+  if (matchEl) {
+    setTimeout(function () {
+      const yOffset = -90;
+      const y = matchEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      matchEl.style.transition = "box-shadow 0.4s ease, outline 0.4s ease";
+      matchEl.style.outline = "2px solid #38bdf8";
+      matchEl.style.boxShadow = "0 0 24px rgba(56, 189, 248, 0.35)";
+      setTimeout(function () {
+        matchEl.style.outline = "";
+        matchEl.style.boxShadow = "";
+      }, 2500);
+    }, 150);
+  }
+});
+</script>
 </body>
 </html>

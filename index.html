@@ -6,7 +6,125 @@
   <title>UEFA Champions League Archive (1956–2026)</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    * {
+#jumpMenuPanel a:hover { background: rgba(96, 165, 250, 0.14); }
+@keyframes uclAnthemScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.anthem-ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.anthem-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  animation: uclAnthemScroll 65s linear infinite;
+}
+.anthem-ticker-wrap:hover .anthem-ticker-track {
+  animation-play-state: paused;
+}
+@keyframes uclGoldSparkle {
+  0%, 100% {
+    text-shadow: 0 0 6px rgba(250, 204, 21, 0.45), 0 0 14px rgba(253, 224, 71, 0.25);
+    transform: translateY(0);
+  }
+  50% {
+    text-shadow: 0 0 11px rgba(254, 240, 138, 0.9), 0 0 22px rgba(250, 204, 21, 0.5);
+    transform: translateY(-0.5px);
+  }
+}
+
+@keyframes uclBlueSparkle {
+  0%, 100% {
+    text-shadow: 0 0 6px rgba(147, 197, 253, 0.35), 0 0 14px rgba(96, 165, 250, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 10px rgba(191, 219, 254, 0.8), 0 0 20px rgba(96, 165, 250, 0.45);
+  }
+}
+
+.anthem-ticker-item {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  color: #93c5fd;
+  padding-right: 115px;
+  animation: uclBlueSparkle 2.8s ease-in-out infinite;
+}
+.anthem-ticker-item {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  color: #93c5fd;
+  text-shadow: 0 0 14px rgba(147, 197, 253, 0.22);
+  padding-right: 115px;
+}
+.anthem-ticker-item .anthem-gold {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  background: linear-gradient(90deg, #eab308 0%, #fef08a 45%, #facc15 70%, #fde047 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: uclGoldSparkle 2.4s ease-in-out infinite;
+}
+.anthem-ticker-item span {
+  font-style: normal;
+  color: #60a5fa;
+  margin: 0 14px;
+}
+.sub-nav-bar {
+  position: sticky;
+  top: 41px;
+  z-index: 95;
+  background: rgba(6, 11, 25, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(96, 165, 250, 0.24);
+  padding: 6px 16px;
+}
+
+.sub-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.sub-nav-link {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #e2e8f0;
+  text-decoration: none;
+  background: rgba(30, 41, 59, 0.68);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  transition: all 0.2s ease;
+}
+
+.sub-nav-link:hover {
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.32);
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.22);
+  transform: translateY(-1px);
+}    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1209,22 +1327,76 @@
       background: #2563eb;
       color: #ffffff;
     }
+body.is-searching #iconicFinalsSection {
+  display: none !important;
+}
+#iconicFinalsSection {
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 16px;
+        padding: 24px;
+        margin: 28px auto;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+      #iconicFinalsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .iconic-final-card {
+        background: rgba(30, 41, 59, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .final-match-title a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .final-relive-details {
+        display: none;
+        margin-top: 10px;
+        padding: 12px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .final-relive-details.open {
+        display: block;
+      }
   </style>
 </head>
 <body id="top">
-  <nav class="top-nav">
-    <div class="top-nav-inner">
-      <a href="index.html">&larr; HOME</a>
-      <a href="1956-1966.html">1956–66</a>
-      <a href="1967-1977.html">1967–77</a>
-      <a href="1978-1988.html">1978–88</a>
-      <a href="1989-1999.html">1989–99</a>
-      <a href="2000-2010.html">2000–10</a>
-      <a href="2011-2021.html">2011–21</a>
-      <a href="2022-2026.html">2022–26</a>
+ <nav class="top-nav" style="padding: 10px 0;">
+  <div class="anthem-ticker-wrap">
+    <div class="anthem-ticker-track">
+      <div class="anthem-ticker-item">
+        Ce sont les meilleures équipes <span>&bull;</span> Sie sind die allerbesten Mannschaften <span>&bull;</span> The main event <span>&bull;</span> Die Meister <span>&bull;</span> Die Besten <span>&bull;</span> Les grandes équipes <span>&bull;</span> <em class="anthem-gold">The champions</em> <span>&bull;</span> Une grande réunion <span>&bull;</span> Eine große sportliche Veranstaltung <span>&bull;</span> The main event <span>&bull;</span> Ils sont les meilleurs <span>&bull;</span> Sie sind die Besten <span>&bull;</span> These are <em class="anthem-gold">the champions</em> <span>&bull;</span> Die Meister <span>&bull;</span> Die Besten <span>&bull;</span> Les grandes équipes <span>&bull;</span> <em class="anthem-gold">The champions</em>
+      </div>
+      <div class="anthem-ticker-item" aria-hidden="true">
+        Ce sont les meilleures équipes <span>&bull;</span> Sie sind die allerbesten Mannschaften <span>&bull;</span> The main event <span>&bull;</span> Die Meister <span>&bull;</span> Die Besten <span>&bull;</span> Les grandes équipes <span>&bull;</span> <em class="anthem-gold">The champions</em> <span>&bull;</span> Une grande réunion <span>&bull;</span> Eine große sportliche Veranstaltung <span>&bull;</span> The main event <span>&bull;</span> Ils sont les meilleurs <span>&bull;</span> Sie sind die Besten <span>&bull;</span> These are <em class="anthem-gold">the champions</em> <span>&bull;</span> Die Meister <span>&bull;</span> Die Besten <span>&bull;</span> Les grandes équipes <span>&bull;</span> <em class="anthem-gold">The champions</em>
+      </div>
     </div>
-  </nav>
+  </div>
+</nav>
 
+<div class="sub-nav-bar">
+  <div class="sub-nav-inner">
+    <a href="#top" onclick="jumpToSection(event, 'top')" class="sub-nav-link">Home</a>
+    <a href="#eras-section" onclick="jumpToSection(event, 'eras-section')" class="sub-nav-link">Historical Eras (1956–2026)</a>
+    <a href="#greatest-nights" onclick="jumpToSection(event, 'greatest-nights')" class="sub-nav-link">Greatest Nights</a>
+    <a href="#leaderboards-section" onclick="jumpToSection(event, 'leaderboards-section')" class="sub-nav-link">All-Time Leaderboards</a>
+    <a href="#interactiveArenaSection" onclick="jumpToSection(event, 'interactiveArenaSection')" class="sub-nav-link">Interactive Arena</a>
+    <a href="#ucl-predictor-hub" onclick="jumpToSection(event, 'ucl-predictor-hub')" class="sub-nav-link">2026/27 UCL Predictor</a>
+  </div>
+</div>
   <div class="container">
     <header class="hero">
       <img src="ucl-logo.jpg" alt="UEFA Champions League Emblem" class="hero-logo" onerror="this.style.display='none'">
@@ -1316,7 +1488,7 @@
       </div>
     </section>
 <section id="iconicFinalsSection" class="iconic-finals-section">
-      <h2 class="section-title">Iconic UCL Finals &amp; Miracle Comebacks</h2>
+      <h2 class="section-title">✨ THE GREATEST CHAMPIONS LEAGUE NIGHTS ✨ </h2>
       <div class="finals-filter-bar" id="finalsFilterBar">
         <button type="button" class="finals-filter-btn active" data-cat="all">All Classics (8)</button>
         <button type="button" class="finals-filter-btn" data-cat="comeback">Miracle Comebacks</button>
@@ -1725,6 +1897,14 @@
                 <td><span class="stat-pill">3</span></td>
                 <td>2008–09, 2010–11, 2022–23</td>
               </tr>
+<tr>
+            <td class="rank-cell">2</td>
+            <td><button type="button" class="player-trigger" onclick="openProfile('enrique')">Luis Enrique</button></td>
+            <td>Barcelona (1), Paris Saint-Germain (2)</td>
+            <td><span class="stat-pill">3</span></td>
+            <td>2014–15, 2024–25, 2025–26</td>
+
+          </tr>
               <tr>
                 <td class="rank-cell">5</td>
                 <td><button type="button" class="player-trigger" onclick="openProfile('villalonga')">José Villalonga</button></td>
@@ -2116,6 +2296,19 @@
         photo: "guardiola.jpg",
         campaigns: "Won three Champions League titles across spells at FC Barcelona (2009, 2011) and Manchester City (2023)."
       },
+"enrique": {
+          role: "Manager Spotlight",
+          name: "Luis Enrique",
+          clubs: "FC Barcelona, Paris Saint-Germain",
+          stat1Label: "UCL Titles",
+          stat1Val: "3",
+          stat2Label: "Continental Trebles",
+          stat2Val: "2",
+          stat3Label: "Finals Won",
+          stat3Val: "3 / 3",
+          photo: "luis-enrique.jpg",
+          campaigns: "Won three Champions League titles across spells at FC Barcelona (2015) and Paris Saint-Germain (2025, 2026)."
+        },
       "villalonga": {
         role: "Manager Spotlight",
         name: "José Villalonga",
@@ -3035,6 +3228,7 @@ function initSearchEmptyState() {
       }
 
       function checkMatches() {
+  	
         const q = searchInput.value.trim();
         if (!q) {
           emptyCard.classList.remove("visible");
@@ -3105,146 +3299,979 @@ function initSearchEmptyState() {
         }
       });
     }
-
 function initIconicFinalsHub() {
-      const grid = document.getElementById("iconicFinalsGrid");
-      const filterBar = document.getElementById("finalsFilterBar");
-      if (!grid || !filterBar) return;
+  const grid = document.getElementById("iconicFinalsGrid");
+  const filterBar = document.getElementById("finalsFilterBar");
+  if (!grid) return;
+  if (filterBar) filterBar.style.display = "none";
 
-      const iconicFinalsData = [
-        {
-          year: "2005",
-          category: "comeback",
-          tag: "Miracle Comeback",
-          title: "The Miracle of Istanbul",
-          scoreline: "AC Milan 3–3 Liverpool (Liverpool win 3–2 on pens)",
-          venue: "Atatürk Olympic Stadium, Istanbul",
-          summary: "Down 3–0 at halftime to Ancelotti's stacked Milan side, Liverpool scored three goals in six second-half minutes before Jerzy Dudek's double save won it on penalties.",
-          details: "Scorers: Maldini (1'), Crespo (39', 44') | Gerrard (54'), Šmicer (56'), Xabi Alonso (60'). Captain Steven Gerrard sparked the comeback with a looping header, and Dudek's 'spaghetti legs' routine denied Pirlo and Shevchenko in the shootout."
-        },
-        {
-          year: "1999",
-          category: "comeback",
-          tag: "Stoppage-Time Shock",
-          title: "Treble Sealed in 102 Seconds",
-          scoreline: "Manchester United 2–1 Bayern Munich",
-          venue: "Camp Nou, Barcelona",
-          summary: "Trailing since the 6th minute and outplayed for 90 minutes, United flipped the final in injury time through substitutes Teddy Sheringham and Ole Gunnar Solskjær.",
-          details: "Scorers: Basler (6') | Sheringham (90+1'), Solskjær (90+3'). Two David Beckham corners in stoppage time turned Bayern's ribbons on the trophy into Manchester United's historic Continental Treble."
-        },
-        {
-          year: "1960",
-          category: "thriller",
-          tag: "All-Time Goal Fest",
-          title: "The Hampden Park Masterpiece",
-          scoreline: "Real Madrid 7–3 Eintracht Frankfurt",
-          venue: "Hampden Park, Glasgow • Attendance: 127,621",
-          summary: "Widely hailed as the greatest European Cup final ever played, featuring a Ferenc Puskás four-goal haul and an Alfredo Di Stéfano hat-trick.",
-          details: "Scorers: Di Stéfano (27', 30', 73'), Puskás (45+1', 56' pen, 60', 71') | Kreß (18'), Stein (72', 75'). Real Madrid captured their fifth consecutive European Crown in front of over 127,000 fans."
-        },
-        {
-          year: "2014",
-          category: "comeback",
-          tag: "La Décima Drama",
-          title: "92:48 in Lisbon",
-          scoreline: "Real Madrid 4–1 Atlético Madrid (AET)",
-          venue: "Estádio da Luz, Lisbon",
-          summary: "Seconds away from losing to city rivals Atlético, Sergio Ramos powered home Luka Modrić's 93rd-minute corner before Madrid ran riot in extra time.",
-          details: "Scorers: Godín (36') | Ramos (90+3'), Bale (110'), Marcelo (118'), Ronaldo (120' pen). Delivered Real Madrid's long-awaited 10th European Cup after a 12-year wait."
-        },
-        {
-          year: "2012",
-          category: "comeback",
-          tag: "Finale Dahoam",
-          title: "Drogba's Munich Redemption",
-          scoreline: "Bayern Munich 1–1 Chelsea (Chelsea win 4–3 on pens)",
-          venue: "Allianz Arena, Munich",
-          summary: "Playing in Bayern's own stadium with four starters suspended, Chelsea survived wave after wave before Didier Drogba headed an 88th-minute equalizer and buried the winning penalty.",
-          details: "Scorers: Müller (83') | Drogba (88'). Petr Čech saved an extra-time penalty from Arjen Robben and two more in the shootout to hand London its first European Cup."
-        },
-        {
-          year: "2008",
-          category: "modern",
-          tag: "All-English Rain Classic",
-          title: "Midnight Shootout in Moscow",
-          scoreline: "Manchester United 1–1 Chelsea (United win 6–5 on pens)",
-          venue: "Luzhniki Stadium, Moscow",
-          summary: "Cristiano Ronaldo's towering header was canceled out by Frank Lampard in pouring rain, setting up a nerve-shredding sudden-death shootout.",
-          details: "Scorers: Ronaldo (26') | Lampard (45'). After John Terry slipped on the wet turf with the winning kick at his feet, Edwin van der Sar denied Nicolas Anelka to seal United's third crown."
-        },
-        {
-          year: "2022",
-          category: "modern",
-          tag: "Goalkeeping Masterclass",
-          title: "Courtois's Wall in Paris",
-          scoreline: "Liverpool 0–1 Real Madrid",
-          venue: "Stade de France, Saint-Denis",
-          summary: "Under relentless Liverpool pressure (24 shots), Thibaut Courtois produced a record 9 final saves while Vinícius Júnior tapped in Madrid's decisive counterattack.",
-          details: "Scorer: Vinícius Júnior (59'). Capped Real Madrid's miraculous 2021–22 knockout run past PSG, Chelsea, Manchester City, and Liverpool for title #14."
-        },
-        {
-          year: "2023",
-          category: "modern",
-          tag: "Treble Completed",
-          title: "Rodri Crowns City's Treble",
-          scoreline: "Manchester City 1–0 Inter Milan",
-          venue: "Atatürk Olympic Stadium, Istanbul",
-          summary: "In a tense tactical chess match where Kevin De Bruyne exited injured early, Rodri's composed 68th-minute side-foot strike secured City's maiden UCL title.",
-          details: "Scorer: Rodri (68'). Ederson's late point-blank reflex stops against Lautaro Martínez and Romelu Lukaku preserved Pep Guardiola's historic Treble."
-        }
-      ];
+  function getEraPageForYear(yearStr) {
+    const y = parseInt(yearStr, 10);
+    if (y >= 1956 && y <= 1966) return "1956-1966.html";
+    if (y >= 1967 && y <= 1977) return "1967-1977.html";
+    if (y >= 1978 && y <= 1988) return "1978-1988.html";
+    if (y >= 1989 && y <= 1999) return "1989-1999.html";
+    if (y >= 2000 && y <= 2010) return "2000-2010.html";
+    if (y >= 2011 && y <= 2021) return "2011-2021.html";
+    if (y >= 2022 && y <= 2026) return "2022-2026.html";
+    return null;
+  }
 
-      let activeCat = "all";
+  const iconicFinalsData = [
+    // 1–10: Early European Cup Classics (1956–1968)
+    {
+      year: "1956",
+      isFinal: true,
+      title: "Real Madrid 4–3 Stade de Reims",
+      venue: "Parc des Princes, Paris · Final",
+      badge: "Inaugural Final",
+      summary: "Real Madrid fought back from 2–0 and 3–2 down in Paris to win the first-ever European Cup.",
+      details: "<strong>Scorers:</strong> Di Stéfano 14', Rial 30', 79', Marquitos 67' — Leblond 6', Templin 10', Hidalgo 62'<br><strong>Turning Point:</strong> Héctor Rial's 79th-minute winner completed Madrid's comeback.<br><strong>Legacy:</strong> Launched Real Madrid's five-year reign over European football."
+    },
+    {
+      year: "1958",
+      isFinal: true,
+      title: "Real Madrid 3–2 AC Milan (AET)",
+      venue: "Heysel Stadium, Brussels · Final",
+      badge: "Brussels Extra Time",
+      summary: "Francisco Gento struck in extra time as Real Madrid edged AC Milan for their third straight title.",
+      details: "<strong>Scorers:</strong> Di Stéfano 74', Rial 79', Gento 107' — Schiaffino 59', Grillo 77'<br><strong>Turning Point:</strong> Francisco Gento's decisive finish in the 107th minute.<br><strong>Legacy:</strong> Proved Madrid could grind out tight knockout battles beyond Spain."
+    },
+    {
+      year: "1960",
+      isFinal: true,
+      title: "Real Madrid 7–3 Eintracht Frankfurt",
+      venue: "Hampden Park, Glasgow · Final",
+      badge: "10-Goal Classic",
+      summary: "Ferenc Puskás and Alfredo Di Stéfano combined for all seven Madrid goals in front of 127,621 fans.",
+      details: "<strong>Scorers:</strong> Di Stéfano 27', 30', 73', Puskás 45+1', 56' (pen), 60', 71' — Kreß 18', Stein 72', 75'<br><strong>Turning Point:</strong> Puskás's four-goal burst across 26 minutes blew open a tight first half.<br><strong>Legacy:</strong> Remains the highest-scoring European Cup / Champions League final ever."
+    },
+    {
+      year: "1961",
+      isFinal: true,
+      title: "Benfica 3–2 Barcelona",
+      venue: "Wankdorf Stadium, Bern · Final",
+      badge: "New Champions",
+      summary: "Benfica ended Real Madrid's dominance of the trophy by edging Barcelona in a five-goal final.",
+      details: "<strong>Scorers:</strong> Águas 31', Ramallets 32' (og), Coluna 55' — Kocsis 21', Czibor 75'<br><strong>Turning Point:</strong> Mário Coluna's thunderous strike on 55 minutes proved decisive as Barcelona hit the woodwork four times.<br><strong>Legacy:</strong> Made Benfica the first club other than Real Madrid to lift the European Cup."
+    },
+    {
+      year: "1962",
+      isFinal: true,
+      title: "Benfica 5–3 Real Madrid",
+      venue: "Olympic Stadium, Amsterdam · Final",
+      badge: "Eusébio Arrival",
+      summary: "Ferenc Puskás scored a first-half hat-trick, yet a 20-year-old Eusébio inspired Benfica's second-half surge.",
+      details: "<strong>Scorers:</strong> Águas 25', Cavém 33', Coluna 50', Eusébio 64' (pen), 69' — Puskás 18', 23', 39'<br><strong>Turning Point:</strong> Eusébio won and converted a penalty before firing home a free-kick five minutes later.<br><strong>Legacy:</strong> Announced Eusébio as European football's newest superstar."
+    },
+    {
+      year: "1963",
+      isFinal: true,
+      title: "AC Milan 2–1 Benfica",
+      venue: "Wembley Stadium, London · Final",
+      badge: "First Italian Crown",
+      summary: "José Altafini scored twice in the second half to overturn Eusébio's opener at Wembley.",
+      details: "<strong>Scorers:</strong> Altafini 58', 66' — Eusébio 19'<br><strong>Turning Point:</strong> Gianni Rivera threaded two clinical passes for Altafini after the break.<br><strong>Legacy:</strong> Made AC Milan the first Italian club to win the European Cup."
+    },
+    {
+      year: "1964",
+      isFinal: true,
+      title: "Inter Milan 3–1 Real Madrid",
+      venue: "Praterstadion, Vienna · Final",
+      badge: "Grande Inter",
+      summary: "Sandro Mazzola struck twice as Helenio Herrera's Inter dethroned Real Madrid in Vienna.",
+      details: "<strong>Scorers:</strong> Mazzola 43', 76', Milani 61' — Felo 70'<br><strong>Turning Point:</strong> Mazzola's crisp finish just before half-time unlocked Madrid's aging backline.<br><strong>Legacy:</strong> Launched Inter Milan's back-to-back European Cup era."
+    },
+    {
+      year: "1966",
+      isFinal: false,
+      title: "Ajax 5–1 Liverpool",
+      venue: "Olympic Stadium, Amsterdam · Second Round",
+      badge: "Fog of Amsterdam",
+      summary: "Johan Cruyff's young Ajax shocked Bill Shankly's Liverpool in dense fog in Amsterdam.",
+      details: "<strong>Scorers:</strong> De Wolf 3', Cruyff 16', Nuninga 38', 42', Groot 76' — Lawler 89'<br><strong>Turning Point:</strong> Rinus Michels's Total Football overwhelmed England's champions in thick mist before a 2–2 draw at Anfield.<br><strong>Legacy:</strong> Signaled the rise of Dutch club football."
+    },
+    {
+      year: "1967",
+      isFinal: true,
+      title: "Celtic 2–1 Inter Milan",
+      venue: "Estádio Nacional, Lisbon · Final",
+      badge: "Lisbon Lions",
+      summary: "Attacking relentlessly from start to finish, Jock Stein's all-Scottish Celtic overturned an early penalty.",
+      details: "<strong>Scorers:</strong> Gemmell 63', Chalmers 84' — Mazzola 7' (pen)<br><strong>Turning Point:</strong> Tommy Gemmell's bullet strike from outside the box broke Inter's catenaccio.<br><strong>Legacy:</strong> Made Celtic the first British club to win the European Cup."
+    },
+    {
+      year: "1968",
+      isFinal: true,
+      title: "Manchester United 4–1 Benfica (AET)",
+      venue: "Wembley Stadium, London · Final",
+      badge: "Extra-Time Triumph",
+      summary: "Ten years after Munich, Matt Busby's United surged in extra time to become England's first champions.",
+      details: "<strong>Scorers:</strong> Charlton 53', 99', Best 92', Kidd 94' — Graça 79'<br><strong>Turning Point:</strong> Alex Stepney's late point-blank save from Eusébio before United scored three in seven extra-time minutes.<br><strong>Legacy:</strong> Completed Matt Busby's emotional post-Munich rebuild."
+    },
 
-      function renderCards() {
-        grid.innerHTML = "";
-        iconicFinalsData.forEach(function (item, idx) {
-          if (activeCat !== "all" && item.category !== activeCat) return;
+    // 11–20: Total Football & Red Dynasty (1969–1986)
+    {
+      year: "1969",
+      isFinal: true,
+      title: "AC Milan 4–1 Ajax",
+      venue: "Santiago Bernabéu, Madrid · Final",
+      badge: "Prati Hat-Trick",
+      summary: "Pierino Prati hit a hat-trick as AC Milan overpowered a young Ajax side in Madrid.",
+      details: "<strong>Scorers:</strong> Prati 7', 40', 75', Sormani 67' — Vasović 60' (pen)<br><strong>Turning Point:</strong> Angelo Sormani's long-range strike killed off Ajax's brief second-half rally.<br><strong>Legacy:</strong> Delivered Milan's second European Cup under Nereo Rocco."
+    },
+    {
+      year: "1970",
+      isFinal: true,
+      title: "Feyenoord 2–1 Celtic (AET)",
+      venue: "San Siro, Milan · Final",
+      badge: "First Dutch Crown",
+      summary: "Ove Kindvall scored a 116th-minute winner as Feyenoord brought the European Cup to the Netherlands.",
+      details: "<strong>Scorers:</strong> Israël 32', Kindvall 116' — Gemmell 30'<br><strong>Turning Point:</strong> Kindvall latched onto a long ball behind Celtic's exhausted defense four minutes before penalties.<br><strong>Legacy:</strong> Kicked off four consecutive European Cup triumphs for Dutch clubs."
+    },
+    {
+      year: "1972",
+      isFinal: true,
+      title: "Ajax 2–0 Inter Milan",
+      venue: "De Kuip, Rotterdam · Final",
+      badge: "Total Football Peak",
+      summary: "Johan Cruyff scored both goals as Ajax dismantled Inter Milan's defensive system in Rotterdam.",
+      details: "<strong>Scorers:</strong> Cruyff 47', 78'<br><strong>Turning Point:</strong> Cruyff capitalized on a mix-up between Inter's goalkeeper and defender right after half-time.<br><strong>Legacy:</strong> Widely viewed as the purest tactical display of Total Football."
+    },
+    {
+      year: "1974",
+      isFinal: true,
+      title: "Bayern Munich 4–0 Atlético Madrid (Replay)",
+      venue: "Heysel Stadium, Brussels · Final Replay",
+      badge: "First Replay Final",
+      summary: "After a 1–1 draw two days earlier, Uli Hoeneß and Gerd Müller scored two each in the only final replay.",
+      details: "<strong>Scorers:</strong> Hoeneß 28', 83', Müller 56', 69'<br><strong>Turning Point:</strong> Gerd Müller's clinical second-half double broke Atlético's resistance.<br><strong>Legacy:</strong> Started Bayern Munich's three-in-a-row European Cup dynasty."
+    },
+    {
+      year: "1977",
+      isFinal: true,
+      title: "Liverpool 3–1 Borussia Mönchengladbach",
+      venue: "Stadio Olimpico, Rome · Final",
+      badge: "Maiden Crown",
+      summary: "Bob Paisley's Liverpool outclassed West Germany's top side in Rome to lift their first European Cup.",
+      details: "<strong>Scorers:</strong> McDermott 28', Smith 64', Neal 82' (pen) — Simonsen 52'<br><strong>Turning Point:</strong> Tommy Smith's towering header restored Liverpool's lead twelve minutes after Simonsen's equalizer.<br><strong>Legacy:</strong> Launched Liverpool's golden era of four European Cups in eight seasons."
+    },
+    {
+      year: "1979",
+      isFinal: true,
+      title: "Nottingham Forest 1–0 Malmö FF",
+      venue: "Olympiastadion, Munich · Final",
+      badge: "Clough Miracle",
+      summary: "Trevor Francis—Britain's first £1 million player—headed home the winner for Brian Clough's Forest.",
+      details: "<strong>Scorers:</strong> Francis 45+1'<br><strong>Turning Point:</strong> John Robertson beat two defenders on the left and floated a cross to Francis at the back post.<br><strong>Legacy:</strong> Completed one of football's greatest underdog rises from the Second Division."
+    },
+    {
+      year: "1981",
+      isFinal: true,
+      title: "Liverpool 1–0 Real Madrid",
+      venue: "Parc des Princes, Paris · Final",
+      badge: "Paisley's Third",
+      summary: "Left-back Alan Kennedy fired past Agustín in the 82nd minute as Liverpool beat Real Madrid in Paris.",
+      details: "<strong>Scorers:</strong> A. Kennedy 82'<br><strong>Turning Point:</strong> Kennedy burst into the box from a throw-in and drilled a sharp angle shot.<br><strong>Legacy:</strong> Made Bob Paisley the first manager to win three European Cups."
+    },
+    {
+      year: "1982",
+      isFinal: true,
+      title: "Aston Villa 1–0 Bayern Munich",
+      venue: "De Kuip, Rotterdam · Final",
+      badge: "Spink & Withe",
+      summary: "Substitute goalkeeper Nigel Spink starred before Peter Withe tapped in Villa's famous winner.",
+      details: "<strong>Scorers:</strong> Withe 67'<br><strong>Turning Point:</strong> Spink replaced injured Jimmy Rimmer after nine minutes and denied Bayern repeatedly.<br><strong>Legacy:</strong> Delivered Aston Villa's historic European Cup triumph."
+    },
+    {
+      year: "1984",
+      isFinal: true,
+      title: "Liverpool 1–1 Roma (4–2 pens)",
+      venue: "Stadio Olimpico, Rome · Final",
+      badge: "Rome Shootout",
+      summary: "Bruce Grobbelaar's wobbly-legs routine unsettled Roma in their own stadium as Liverpool won on penalties.",
+      details: "<strong>Scorers:</strong> Neal 13' — Pruzzo 42'<br><strong>Turning Point:</strong> Bruno Conti and Francesco Graziani both skied spot-kicks under pressure.<br><strong>Legacy:</strong> Made Liverpool the first club to win a European Cup final on penalties."
+    },
+    {
+      year: "1986",
+      isFinal: true,
+      title: "Steaua București 0–0 Barcelona (2–0 pens)",
+      venue: "Ramón Sánchez Pizjuán, Seville · Final",
+      badge: "Duckadam's Four Saves",
+      summary: "Goalkeeper Helmuth Duckadam saved all four Barcelona penalties in Seville to make history.",
+      details: "<strong>Shootout:</strong> Duckadam denied Alexanko, Pedraza, Pichi Alonso, and Marcos.<br><strong>Turning Point:</strong> Duckadam's unprecedented four consecutive shootout saves.<br><strong>Legacy:</strong> Made Steaua the first Eastern European club to win the European Cup."
+    },
 
-          const card = document.createElement("article");
-          card.className = "final-moment-card";
-          card.innerHTML =
-            "<div>" +
-              '<div class="final-card-top">' +
-                '<span class="final-year-pill">' + item.year + "</span>" +
-                '<span class="final-tag-pill">' + item.tag + "</span>" +
-              "</div>" +
-              '<h3 class="final-card-title">' + item.title + "</h3>" +
-              '<div class="final-scoreline">' + item.scoreline + "</div>" +
-              '<div class="final-venue">' + item.venue + "</div>" +
-              '<p class="final-story-preview">' + item.summary + "</p>" +
-            "</div>" +
-            "<div>" +
-              '<button type="button" class="final-relive-btn" data-idx="' + idx + '">Relive Match Details &darr;</button>' +
-              '<div class="final-relive-details" id="finalDetail-' + idx + '">' + item.details + "</div>" +
-            "</div>";
+    // 21–33: Sacchi's Milan & Early UCL Era (1989–1999)
+    {
+      year: "1989",
+      isFinal: true,
+      title: "Steaua București 0–4 AC Milan",
+      venue: "Camp Nou, Barcelona · Final",
+      badge: "Sacchi Masterpiece",
+      summary: "Ruud Gullit and Marco van Basten scored two apiece as Arrigo Sacchi's Milan dismantled Steaua.",
+      details: "<strong>Scorers:</strong> Gullit 18', 39', Van Basten 27', 47'<br><strong>Turning Point:</strong> Three unanswered goals inside 39 minutes ended the contest before half-time.<br><strong>Legacy:</strong> Showcased Milan's high-pressing tactical revolution to Europe."
+    },
+    {
+      year: "1990",
+      isFinal: true,
+      title: "AC Milan 1–0 Benfica",
+      venue: "Praterstadion, Vienna · Final",
+      badge: "Back-to-Back Milan",
+      summary: "Frank Rijkaard burst through from midfield to score the lone goal as Milan retained their crown.",
+      details: "<strong>Scorers:</strong> Rijkaard 68'<br><strong>Turning Point:</strong> Marco van Basten's subtle flick released Rijkaard one-on-one.<br><strong>Legacy:</strong> Made AC Milan the last club to retain the European Cup before Real Madrid in 2017."
+    },
+    {
+      year: "1992",
+      isFinal: true,
+      title: "Sampdoria 0–1 Barcelona (AET)",
+      venue: "Wembley Stadium, London · Final",
+      badge: "Koeman Thunderbolt",
+      summary: "Ronald Koeman's 112th-minute free-kick rocket finally delivered Barcelona's first European Cup.",
+      details: "<strong>Scorers:</strong> Koeman 112'<br><strong>Turning Point:</strong> Stoichkov and Bakero rolled an indirect free-kick for Koeman's unstoppable drive.<br><strong>Legacy:</strong> Crowned Johan Cruyff's Dream Team at Wembley."
+    },
+    {
+      year: "1993",
+      isFinal: true,
+      title: "Marseille 1–0 AC Milan",
+      venue: "Olympiastadion, Munich · Final",
+      badge: "First UCL Final",
+      summary: "Basile Boli's towering header gave Marseille victory in the inaugural rebranded Champions League final.",
+      details: "<strong>Scorers:</strong> Boli 43'<br><strong>Turning Point:</strong> Boli rose highest from Abedi Pelé's corner just before the interval.<br><strong>Legacy:</strong> Made Marseille the first French club to win the trophy."
+    },
+    {
+      year: "1994",
+      isFinal: true,
+      title: "AC Milan 4–0 Barcelona",
+      venue: "Olympic Stadium, Athens · Final",
+      badge: "Dream Team Upset",
+      summary: "Missing Franco Baresi and Alessandro Costacurta, Fabio Capello's Milan stunned Johan Cruyff's Barcelona.",
+      details: "<strong>Scorers:</strong> Massaro 22', 45+2', Savićević 47', Desailly 58'<br><strong>Turning Point:</strong> Dejan Savićević's audacious lob over Andoni Zubizarreta two minutes after the restart.<br><strong>Legacy:</strong> Remains the most one-sided upset in modern Champions League final history."
+    },
+    {
+      year: "1995",
+      isFinal: true,
+      title: "Ajax 1–0 AC Milan",
+      venue: "Ernst-Happel-Stadion, Vienna · Final",
+      badge: "Kluivert Teen Winner",
+      summary: "An 18-year-old Patrick Kluivert poked home an 85th-minute winner for Louis van Gaal's young Ajax.",
+      details: "<strong>Scorers:</strong> Kluivert 85'<br><strong>Turning Point:</strong> Frank Rijkaard slipped a pass into Kluivert, who toe-poked past Sebastiano Rossi.<br><strong>Legacy:</strong> Capped an unbeaten Champions League campaign by a squad with an average age of 23."
+    },
+    {
+      year: "1996",
+      isFinal: true,
+      title: "Ajax 1–1 Juventus (2–4 pens)",
+      venue: "Stadio Olimpico, Rome · Final",
+      badge: "Jugović Spot-Kick",
+      summary: "After Ravanelli and Litmanen traded first-half goals, Juventus edged Ajax on penalties in Rome.",
+      details: "<strong>Scorers:</strong> Litmanen 41' — Ravanelli 13'<br><strong>Turning Point:</strong> Angelo Peruzzi saved penalties from Edgar Davids and Sonny Silooy.<br><strong>Legacy:</strong> Delivered Marcello Lippi's Champions League crown with Juventus."
+    },
+    {
+      year: "1997",
+      isFinal: true,
+      title: "Borussia Dortmund 3–1 Juventus",
+      venue: "Olympiastadion, Munich · Final",
+      badge: "Ricken's First Touch",
+      summary: "Karl-Heinz Riedle scored twice before 20-year-old Lars Ricken lobbed Angelo Peruzzi seconds after coming on.",
+      details: "<strong>Scorers:</strong> Riedle 29', 34', Ricken 71' — Del Piero 65'<br><strong>Turning Point:</strong> Ricken's 25-yard lob 16 seconds after entering as a substitute.<br><strong>Legacy:</strong> Gave Borussia Dortmund their maiden Champions League title."
+    },
+    {
+      year: "1997",
+      isFinal: false,
+      title: "Barcelona 0–4 Dynamo Kyiv",
+      venue: "Camp Nou, Barcelona · Group Stage",
+      badge: "Camp Nou Shock",
+      summary: "A 21-year-old Andriy Shevchenko hit a first-half hat-trick to stun Louis van Gaal's Barcelona.",
+      details: "<strong>Scorers:</strong> Shevchenko 9', 32', 44' (pen), Rebrov 79'<br><strong>Turning Point:</strong> Valeriy Lobanovskyi's counter-attacking press shredded Barcelona's high line.<br><strong>Legacy:</strong> Announced Andriy Shevchenko and Serhiy Rebrov on the European stage."
+    },
+    {
+      year: "1998",
+      isFinal: true,
+      title: "Juventus 0–1 Real Madrid",
+      venue: "Amsterdam Arena, Amsterdam · Final",
+      badge: "La Séptima",
+      summary: "Predrag Mijatović's 66th-minute finish ended Real Madrid's 32-year wait for a seventh European crown.",
+      details: "<strong>Scorers:</strong> Mijatović 66'<br><strong>Turning Point:</strong> Roberto Carlos's deflected shot fell kindly for Mijatović to round Peruzzi.<br><strong>Legacy:</strong> Ended Madrid's longest drought in European Cup history."
+    },
+    {
+      year: "1999",
+      isFinal: false,
+      title: "Juventus 2–3 Manchester United",
+      venue: "Stadio delle Alpi, Turin · Semi-Final",
+      badge: "Keane's Captain's Display",
+      summary: "Down 2–0 inside 11 minutes, Roy Keane sparked a stunning three-goal comeback in Turin.",
+      details: "<strong>Scorers:</strong> Inzaghi 6', 11' — Keane 24', Yorke 34', Cole 84'<br><strong>Turning Point:</strong> Roy Keane's bullet header on 24 minutes despite knowing a yellow card ruled him out of the final.<br><strong>Legacy:</strong> Widely regarded as the finest individual midfield performance of the modern era."
+    },
+    {
+      year: "1999",
+      isFinal: true,
+      title: "Manchester United 2–1 Bayern Munich",
+      venue: "Camp Nou, Barcelona · Final",
+      badge: "Stoppage-Time Miracle",
+      summary: "Trailing for 84 minutes, United scored twice in injury time to complete an unprecedented English treble.",
+      details: "<strong>Scorers:</strong> Sheringham 90+1', Solskjær 90+3' — Basler 6'<br><strong>Turning Point:</strong> Peter Schmeichel came up for a 91st-minute corner that sparked Teddy Sheringham's equalizer.<br><strong>Legacy:</strong> Produced the most dramatic three-minute turnaround in final history."
+    },
 
-          grid.appendChild(card);
-        });
+    // 33–57: Galácticos, Istanbul & Golden Era (2000–2009)
+    {
+      year: "2000",
+      isFinal: false,
+      title: "Hamburg 4–4 Juventus",
+      venue: "Volksparkstadion, Hamburg · Group Stage",
+      badge: "Eight-Goal Thriller",
+      summary: "Filippo Inzaghi's hat-trick wasn't enough to bury a fearless Hamburg side in an eight-goal shootout.",
+      details: "<strong>Scorers:</strong> Yeboah 17', Mahdavikia 65', Butt 72' (pen), Kovač 82' — Tudor 6', Inzaghi 36', 52', 88' (pen)<br><strong>Turning Point:</strong> Goalkeeper Hans-Jörg Butt's coolly taken 72nd-minute penalty.<br><strong>Legacy:</strong> Remembered as one of the wildest group-stage matches ever played."
+    },
+    {
+      year: "2001",
+      isFinal: false,
+      title: "Deportivo La Coruña 4–3 PSG",
+      venue: "Riazor, A Coruña · Second Group Stage",
+      badge: "Pandiani Hat-Trick",
+      summary: "Trailing 3–0 after 55 minutes, Deportivo scored four unanswered goals behind substitute Walter Pandiani.",
+      details: "<strong>Scorers:</strong> Pandiani 57', 76', 84', Tristán 60' — Okocha 29', Leroy 43', 55'<br><strong>Turning Point:</strong> Walter Pandiani's introduction turned a 3–0 deficit into a 4–3 comeback.<br><strong>Legacy:</strong> Cemented Super Depor's reputation for Riazor miracles."
+    },
+    {
+      year: "2001",
+      isFinal: true,
+      title: "Bayern Munich 1–1 Valencia (5–4 pens)",
+      venue: "San Siro, Milan · Final",
+      badge: "Kahn's Three Saves",
+      summary: "Oliver Kahn saved three penalties in Milan as Bayern Munich ended a 25-year wait for European glory.",
+      details: "<strong>Scorers:</strong> Effenberg 50' (pen) — Mendieta 3' (pen)<br><strong>Turning Point:</strong> Kahn's diving stop from Mauricio Pellegrino in sudden death.<br><strong>Legacy:</strong> Handed Valencia a heartbreaking second consecutive final loss."
+    },
+    {
+      year: "2002",
+      isFinal: true,
+      title: "Bayer Leverkusen 1–2 Real Madrid",
+      venue: "Hampden Park, Glasgow · Final",
+      badge: "Zidane's Volley",
+      summary: "Zinedine Zidane's left-footed volley from Roberto Carlos's high cross settled the 2002 final in Glasgow.",
+      details: "<strong>Scorers:</strong> Raúl 8', Zidane 45' — Lúcio 13'<br><strong>Turning Point:</strong> Zidane's iconic volley on the stroke of half-time and young Iker Casillas's late heroics off the bench.<br><strong>Legacy:</strong> Produced arguably the greatest goal ever scored in a Champions League final."
+    },
+    {
+      year: "2003",
+      isFinal: false,
+      title: "Manchester United 4–3 Real Madrid",
+      venue: "Old Trafford, Manchester · Quarter-Final",
+      badge: "Ronaldo Hat-Trick",
+      summary: "Ronaldo Nazário earned a standing ovation at Old Trafford with a hat-trick as Real Madrid edged the tie 6–5.",
+      details: "<strong>Scorers:</strong> Van Nistelrooy 43', Helguera 52' (og), Beckham 71', 85' — Ronaldo 12', 50', 59'<br><strong>Turning Point:</strong> Ronaldo's 25-yard strike on 59 minutes put the aggregate tie out of reach.<br><strong>Legacy:</strong> Peak Galácticos attacking quality in a seven-goal knockout classic."
+    },
+    {
+      year: "2003",
+      isFinal: false,
+      title: "Inter Milan 1–1 AC Milan",
+      venue: "San Siro, Milan · Semi-Final Second Leg",
+      badge: "Derby della Madonnina",
+      summary: "After a 0–0 first leg, Andriy Shevchenko's away goal sent AC Milan through on away goals at San Siro.",
+      details: "<strong>Scorers:</strong> Martins 84' — Shevchenko 45+1'<br><strong>Turning Point:</strong> Christian Abbiati's late point-blank save from Mohamed Kallon kept Milan ahead on away goals.<br><strong>Legacy:</strong> Delivered AC Milan's spot in the 2003 all-Italian final at Old Trafford."
+    },
+    {
+      year: "2003",
+      isFinal: false,
+      title: "AS Monaco 8–3 Deportivo La Coruña",
+      venue: "Stade Louis II, Monaco · Group Stage",
+      badge: "Eleven-Goal Riot",
+      summary: "Dado Pršo scored four goals on his 29th birthday in an 11-goal Champions League classic.",
+      details: "<strong>Scorers:</strong> Rothen 2', Giuly 11', Pršo 26', 30', 45+2', 49', Plašil 47', Cissé 67' — Tristán 39', 52', Scaloni 45'<br><strong>Turning Point:</strong> Monaco hit five goals in the first half before adding three more right after the break.<br><strong>Legacy:</strong> Propelled Didier Deschamps's Monaco toward a surprise run to the 2004 final."
+    },
+    {
+      year: "2004",
+      isFinal: false,
+      title: "AC Milan 4–1 Deportivo La Coruña",
+      venue: "San Siro, Milan · Quarter-Final First Leg",
+      badge: "San Siro Blitz",
+      summary: "Kaká, Andriy Shevchenko, and Andrea Pirlo struck in an eight-minute burst to put Milan in command.",
+      details: "<strong>Scorers:</strong> Kaká 45', 49', Shevchenko 46', Pirlo 53' — Pandiani 11'<br><strong>Turning Point:</strong> Three Milan goals in four minutes around half-time flipped an early deficit.<br><strong>Legacy:</strong> Set up one of the wildest second-leg comebacks in European history."
+    },
+    {
+      year: "2004",
+      isFinal: false,
+      title: "Deportivo La Coruña 4–0 AC Milan",
+      venue: "Riazor, A Coruña · Quarter-Final Second Leg",
+      badge: "Riazor Remontada",
+      summary: "Beaten 4–1 at the San Siro in the first leg, Deportivo stunned holders AC Milan 4–0 in Spain.",
+      details: "<strong>Scorers:</strong> Pandiani 5', Valerón 35', Luque 44', Fran 76'<br><strong>Turning Point:</strong> Three first-half goals wiped out Milan's three-goal cushion before half-time.<br><strong>Legacy:</strong> One of the most shocking second-leg turnarounds in UCL history."
+    },
+    {
+      year: "2004",
+      isFinal: false,
+      title: "AS Monaco 3–1 Real Madrid",
+      venue: "Stade Louis II, Monaco · Quarter-Final",
+      badge: "Morientes Revenge",
+      summary: "Real Madrid loanee Fernando Morientes scored in both legs as Monaco eliminated the Galácticos on away goals.",
+      details: "<strong>Scorers:</strong> Giuly 45+1', 66', Morientes 48' — Raúl 36'<br><strong>Turning Point:</strong> Morientes's header three minutes after half-time swung the 5–5 aggregate tie.<br><strong>Legacy:</strong> Ended Real Madrid's Galácticos era of European dominance."
+    },
+    {
+      year: "2004",
+      isFinal: true,
+      title: "AS Monaco 0–3 FC Porto",
+      venue: "Arena AufSchalke, Gelsenkirchen · Final",
+      badge: "Mourinho's Breakthrough",
+      summary: "José Mourinho's disciplined FC Porto swept aside Monaco 3–0 to win their second European title.",
+      details: "<strong>Scorers:</strong> Carlos Alberto 39', Deco 71', Alenichev 75'<br><strong>Turning Point:</strong> Deco's composed finish on 71 minutes killed off Monaco's second-half pressure.<br><strong>Legacy:</strong> Launched José Mourinho onto the global stage."
+    },
+    {
+      year: "2005",
+      isFinal: false,
+      title: "Chelsea 4–2 Barcelona",
+      venue: "Stamford Bridge, London · Round of 16",
+      badge: "Terry's Winner",
+      summary: "After Ronaldinho's iconic toe-poke stunner, John Terry headed a 76th-minute winner in a breathless classic.",
+      details: "<strong>Scorers:</strong> Guðjohnsen 8', Lampard 17', Duff 19', Terry 76' — Ronaldinho 27' (pen), 38'<br><strong>Turning Point:</strong> John Terry rose above Víctor Valdés from Damien Duff's corner.<br><strong>Legacy:</strong> Featured Ronaldinho's famous standing-still samba goal at Stamford Bridge."
+    },
+    {
+      year: "2005",
+      isFinal: false,
+      title: "Liverpool 1–0 Chelsea",
+      venue: "Anfield, Liverpool · Semi-Final",
+      badge: "The Ghost Goal",
+      summary: "Luis García's fourth-minute effort stood amid fierce debate as Anfield roared Liverpool to Istanbul.",
+      details: "<strong>Scorers:</strong> Luis García 4'<br><strong>Turning Point:</strong> Referee Ľuboš Micheľ awarded the goal rather than a penalty on Petr Čech.<br><strong>Legacy:</strong> Sealed Liverpool's passage to the 2005 Istanbul final."
+    },
+    {
+      year: "2005",
+      isFinal: true,
+      title: "AC Milan 3–3 Liverpool (2–3 pens)",
+      venue: "Atatürk Olympic Stadium, Istanbul · Final",
+      badge: "Miracle of Istanbul",
+      summary: "Down 3–0 at half-time to a star-studded Milan, Liverpool scored three times in six minutes to force penalties.",
+      details: "<strong>Scorers:</strong> Maldini 1', Crespo 39', 44' — Gerrard 54', Šmicer 56', Alonso 60'<br><strong>Turning Point:</strong> Jerzy Dudek's double save from Andriy Shevchenko in the 117th minute.<br><strong>Legacy:</strong> Universally ranked as the greatest comeback in a European final."
+    },
+    {
+      year: "2006",
+      isFinal: true,
+      title: "Barcelona 2–1 Arsenal",
+      venue: "Stade de France, Paris · Final",
+      badge: "Belletti's Late Strike",
+      summary: "Ten-man Arsenal led through Sol Campbell until Samuel Eto'o and Juliano Belletti struck late in Paris.",
+      details: "<strong>Scorers:</strong> Eto'o 76', Belletti 80' — Campbell 37'<br><strong>Turning Point:</strong> Henrik Larsson's two assists off the bench turned the final in four minutes.<br><strong>Legacy:</strong> Delivered Barcelona's second Champions League title."
+    },
+    {
+      year: "2007",
+      isFinal: false,
+      title: "Manchester United 7–1 AS Roma",
+      venue: "Old Trafford, Manchester · Quarter-Final",
+      badge: "Old Trafford Blitz",
+      summary: "Trailing 2–1 from the first leg, Manchester United tore Roma apart with seven goals at Old Trafford.",
+      details: "<strong>Scorers:</strong> Carrick 11', 60', Smith 17', Rooney 19', Ronaldo 44', 49', Evra 81' — De Rossi 69'<br><strong>Turning Point:</strong> Three goals in the opening 19 minutes stunned Roma.<br><strong>Legacy:</strong> One of Sir Alex Ferguson's most ruthless European displays."
+    },
+    {
+      year: "2007",
+      isFinal: false,
+      title: "AC Milan 3–0 Manchester United",
+      venue: "San Siro, Milan · Semi-Final",
+      badge: "Kaká in the Rain",
+      summary: "Kaká, Clarence Seedorf, and Alberto Gilardino dismantled United in a rain-lashed San Siro masterclass.",
+      details: "<strong>Scorers:</strong> Kaká 11', Seedorf 30', Gilardino 78'<br><strong>Turning Point:</strong> Kaká's razor-sharp half-volley from Seedorf's header set the tempo.<br><strong>Legacy:</strong> Sent AC Milan to Athens for their 2005 rematch."
+    },
+    {
+      year: "2007",
+      isFinal: true,
+      title: "AC Milan 2–1 Liverpool",
+      venue: "Olympic Stadium, Athens · Final",
+      badge: "Athens Revenge",
+      summary: "Filippo Inzaghi struck twice as AC Milan avenged their 2005 Istanbul heartbreak in Athens.",
+      details: "<strong>Scorers:</strong> Inzaghi 45', 82' — Kuyt 89'<br><strong>Turning Point:</strong> Inzaghi's 82nd-minute finish past Pepe Reina from Kaká's through-ball.<br><strong>Legacy:</strong> Delivered Paolo Maldini's fifth European Cup and Carlo Ancelotti's second."
+    },
+    {
+      year: "2008",
+      isFinal: false,
+      title: "Liverpool 4–2 Arsenal",
+      venue: "Anfield, Liverpool · Quarter-Final Second Leg",
+      badge: "Anfield Six-Goal Thriller",
+      summary: "After Theo Walcott's solo run nearly won it for Arsenal, Liverpool scored twice late to advance 5–3 on aggregate.",
+      details: "<strong>Scorers:</strong> Hyypiä 30', Torres 69', Gerrard 85' (pen), Babel 90+2' — Diaby 13', Adebayor 84'<br><strong>Turning Point:</strong> Steven Gerrard won and scored an 85th-minute penalty right after Emmanuel Adebayor leveled.<br><strong>Legacy:</strong> One of the most dramatic European nights between two Premier League rivals."
+    },
+    {
+      year: "2008",
+      isFinal: true,
+      title: "Manchester United 1–1 Chelsea (6–5 pens)",
+      venue: "Luzhniki Stadium, Moscow · Final",
+      badge: "Moscow Rain Shootout",
+      summary: "In pouring Moscow rain, John Terry slipped on match point before Edwin van der Sar denied Nicolas Anelka.",
+      details: "<strong>Scorers:</strong> Ronaldo 26' — Lampard 45'<br><strong>Turning Point:</strong> Terry's standing foot gave way on Chelsea's fifth penalty, hitting the post.<br><strong>Legacy:</strong> The first all-English UEFA Champions League final."
+    },
+    {
+      year: "2009",
+      isFinal: false,
+      title: "Chelsea 4–4 Liverpool",
+      venue: "Stamford Bridge, London · Quarter-Final",
+      badge: "Eight-Goal Quarter-Final",
+      summary: "Liverpool wiped out a 3–1 first-leg deficit at Stamford Bridge before Frank Lampard's 89th-minute equalizer.",
+      details: "<strong>Scorers:</strong> Drogba 51', Alex 57', Lampard 76', 89' — Aurélio 19', Alonso 28' (pen), Lucas 81', Kuyt 83'<br><strong>Turning Point:</strong> Lampard's late strike settled a 7–5 aggregate thriller.<br><strong>Legacy:</strong> Peak Premier League knockout drama."
+    },
+    {
+      year: "2009",
+      isFinal: false,
+      title: "Chelsea 1–1 Barcelona",
+      venue: "Stamford Bridge, London · Semi-Final",
+      badge: "Iniesta at the Death",
+      summary: "Down to ten men and facing elimination, Barcelona survived until Andrés Iniesta curled home in the 93rd minute.",
+      details: "<strong>Scorers:</strong> Essien 9' — Iniesta 90+3'<br><strong>Turning Point:</strong> Lionel Messi laid the ball off on the edge of the box for Iniesta's first-time strike.<br><strong>Legacy:</strong> Sent Pep Guardiola's Barcelona to Rome en route to an historic sextuple."
+    },
+    {
+      year: "2009",
+      isFinal: true,
+      title: "Barcelona 2–0 Manchester United",
+      venue: "Stadio Olimpico, Rome · Final",
+      badge: "Guardiola's First",
+      summary: "Samuel Eto'o and a soaring Lionel Messi header saw Pep Guardiola's Barcelona outplay holders United.",
+      details: "<strong>Scorers:</strong> Eto'o 10', Messi 70'<br><strong>Turning Point:</strong> Xavi's floated cross met by Messi between Rio Ferdinand and Edwin van der Sar.<br><strong>Legacy:</strong> Sealed Spain's first-ever continental treble."
+    },
 
-        grid.querySelectorAll(".final-relive-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const detailEl = document.getElementById("finalDetail-" + btn.dataset.idx);
-            if (!detailEl) return;
-            const isOpen = detailEl.classList.toggle("open");
-            btn.innerHTML = isOpen ? "Hide Match Details &uarr;" : "Relive Match Details &darr;";
-          });
-        });
-      }
+    // 58–80: Modern Thrillers & Three-Peat Era (2010–2019)
+    {
+      year: "2010",
+      isFinal: false,
+      title: "Manchester United 3–2 Bayern Munich",
+      venue: "Old Trafford, Manchester · Quarter-Final",
+      badge: "Robben's Corner Volley",
+      summary: "Leading 3–0 on the night, ten-man United conceded twice—capped by Arjen Robben's corner volley—to exit on away goals.",
+      details: "<strong>Scorers:</strong> Gibson 3', Nani 7', 41' — Olić 43', Robben 74'<br><strong>Turning Point:</strong> Rafael's second yellow card and Robben's sweet left-footed volley from Ribéry's corner.<br><strong>Legacy:</strong> Sent Bayern through 4–4 on away goals."
+    },
+    {
+      year: "2010",
+      isFinal: false,
+      title: "Barcelona 1–0 Inter Milan",
+      venue: "Camp Nou, Barcelona · Semi-Final",
+      badge: "Mourinho's Ten-Man Wall",
+      summary: "Down to ten men from the 28th minute, José Mourinho's Inter defended a 3–1 first-leg lead at the Camp Nou.",
+      details: "<strong>Scorers:</strong> Piqué 84' (Inter advanced 3–2 on aggregate)<br><strong>Turning Point:</strong> Thiago Motta's red card forced Inter into an iconic 60-minute defensive siege.<br><strong>Legacy:</strong> Sent Inter to the Madrid final to complete Italy's first treble."
+    },
+    {
+      year: "2010",
+      isFinal: true,
+      title: "Bayern Munich 0–2 Inter Milan",
+      venue: "Santiago Bernabéu, Madrid · Final",
+      badge: "Milito Double",
+      summary: "Diego Milito scored both goals as José Mourinho guided Inter Milan to their first European Cup in 45 years.",
+      details: "<strong>Scorers:</strong> Milito 35', 70'<br><strong>Turning Point:</strong> Milito turned Daniel Van Buyten inside out for his second goal on 70 minutes.<br><strong>Legacy:</strong> Completed Inter Milan's historic 2009–10 treble."
+    },
+    {
+      year: "2011",
+      isFinal: false,
+      title: "Manchester United 2–1 Chelsea",
+      venue: "Old Trafford, Manchester · Quarter-Final Second Leg",
+      badge: "Park Ji-Sung at Old Trafford",
+      summary: "Javier Hernández and Park Ji-Sung struck for United to seal a 3–1 aggregate win over Chelsea.",
+      details: "<strong>Scorers:</strong> Hernández 43', Park Ji-Sung 77' — Drogba 77'<br><strong>Turning Point:</strong> Park Ji-Sung's angled finish restored United's cushion immediately after Didier Drogba pulled one back.<br><strong>Legacy:</strong> Extended United's knockout dominance over English rivals under Sir Alex Ferguson."
+    },
+    {
+      year: "2011",
+      isFinal: false,
+      title: "Inter Milan 2–5 Schalke 04",
+      venue: "San Siro, Milan · Quarter-Final",
+      badge: "San Siro Shock",
+      summary: "After Dejan Stanković's halfway-line volley, Schalke stunned holders Inter with five away goals.",
+      details: "<strong>Scorers:</strong> Stanković 1', Milito 34' — Matip 17', Edu 40', 75', Raúl 53', Ranocchia 57' (og)<br><strong>Turning Point:</strong> Raúl and Edu tore through Inter's defense after Chivu's red card.<br><strong>Legacy:</strong> One of the biggest away upsets by a German club in Italy."
+    },
+    {
+      year: "2011",
+      isFinal: true,
+      title: "Barcelona 3–1 Manchester United",
+      venue: "Wembley Stadium, London · Final",
+      badge: "Wembley Masterclass",
+      summary: "Pedro, Lionel Messi, and David Villa starred as Pep Guardiola's Barcelona produced a passing masterclass.",
+      details: "<strong>Scorers:</strong> Pedro 27', Messi 54', Villa 69' — Rooney 34'<br><strong>Turning Point:</strong> Messi's low drive from outside the box beat Edwin van der Sar on 54 minutes.<br><strong>Legacy:</strong> Widely hailed as the finest single-match performance by Guardiola's Barcelona."
+    },
+    {
+      year: "2012",
+      isFinal: false,
+      title: "Barcelona 2–2 Chelsea",
+      venue: "Camp Nou, Barcelona · Semi-Final",
+      badge: "Ten-Man Resistance",
+      summary: "After John Terry's red card and trailing 2–0 on the night, Chelsea fought back to knock out the holders.",
+      details: "<strong>Scorers:</strong> Busquets 35', Iniesta 43' — Ramires 45+1', Torres 90+2'<br><strong>Turning Point:</strong> Ramires's delicate lob over Víctor Valdés in first-half stoppage time shifted the tie.<br><strong>Legacy:</strong> Paved the way for Chelsea's maiden Champions League triumph in Munich."
+    },
+    {
+      year: "2012",
+      isFinal: false,
+      title: "Real Madrid 2–1 Bayern Munich (1–3 pens)",
+      venue: "Santiago Bernabéu, Madrid · Semi-Final",
+      badge: "Bernabéu Shootout",
+      summary: "Cristiano Ronaldo's early brace leveled the tie before Manuel Neuer and Bastian Schweinsteiger won penalties.",
+      details: "<strong>Scorers:</strong> Ronaldo 6' (pen), 14' — Robben 27' (pen)<br><strong>Turning Point:</strong> Manuel Neuer saved spot-kicks from Cristiano Ronaldo and Kaká.<br><strong>Legacy:</strong> Sent Bayern to a home final at the Allianz Arena."
+    },
+    {
+      year: "2012",
+      isFinal: true,
+      title: "Bayern Munich 1–1 Chelsea (3–4 pens)",
+      venue: "Allianz Arena, Munich · Final",
+      badge: "Drogba in Munich",
+      summary: "Didier Drogba headed an 88th-minute equalizer in Bayern's own stadium before scoring the winning penalty.",
+      details: "<strong>Scorers:</strong> Müller 83' — Drogba 88'<br><strong>Turning Point:</strong> Petr Čech saved Arjen Robben's extra-time penalty before denying Olić and Schweinsteiger.<br><strong>Legacy:</strong> Delivered Chelsea's first-ever Champions League trophy."
+    },
+    {
+      year: "2013",
+      isFinal: false,
+      title: "Borussia Dortmund 3–2 Málaga",
+      venue: "Westfalenstadion, Dortmund · Quarter-Final",
+      badge: "Stoppage-Time Madness",
+      summary: "Needing two goals in injury time, Dortmund scored in the 91st and 93rd minutes to stun Málaga.",
+      details: "<strong>Scorers:</strong> Lewandowski 40', Reus 90+1', Santana 90+3' — Joaquín 25', Eliseu 82'<br><strong>Turning Point:</strong> Felipe Santana bundled the ball over the line in the 93rd minute.<br><strong>Legacy:</strong> Sent Jürgen Klopp's Dortmund into the semi-finals."
+    },
+    {
+      year: "2013",
+      isFinal: false,
+      title: "Borussia Dortmund 4–1 Real Madrid",
+      venue: "Westfalenstadion, Dortmund · Semi-Final",
+      badge: "Lewandowski Four",
+      summary: "Robert Lewandowski became the first player to score four goals in a Champions League semi-final.",
+      details: "<strong>Scorers:</strong> Lewandowski 8', 50', 55', 66' (pen) — Ronaldo 43'<br><strong>Turning Point:</strong> Lewandowski's four-goal blitz overwhelmed José Mourinho's Real Madrid.<br><strong>Legacy:</strong> Set up the first all-German Champions League final at Wembley."
+    },
+    {
+      year: "2013",
+      isFinal: true,
+      title: "Borussia Dortmund 1–2 Bayern Munich",
+      venue: "Wembley Stadium, London · Final",
+      badge: "Robben's Redemption",
+      summary: "Arjen Robben assisted Mario Mandžukić before sliding home an 89th-minute winner in an all-German final.",
+      details: "<strong>Scorers:</strong> Mandžukić 60', Robben 89' — Gündoğan 68' (pen)<br><strong>Turning Point:</strong> Robben danced past Dortmund's backline in the 89th minute to banish his 2012 final heartbreak.<br><strong>Legacy:</strong> Completed Bayern Munich's first continental treble."
+    },
+    {
+      year: "2014",
+      isFinal: true,
+      title: "Real Madrid 4–1 Atlético Madrid (AET)",
+      venue: "Estádio da Luz, Lisbon · Final",
+      badge: "La Décima Drama",
+      summary: "Sergio Ramos's 93rd-minute header broke Atlético hearts before Real Madrid scored three in extra time.",
+      details: "<strong>Scorers:</strong> Ramos 90+3', Bale 110', Marcelo 118', Ronaldo 120' (pen) — Godín 36'<br><strong>Turning Point:</strong> Luka Modrić's outswinging corner met by Ramos with seconds remaining.<br><strong>Legacy:</strong> Ended Real Madrid's 12-year wait for their tenth European title."
+    },
+    {
+      year: "2015",
+      isFinal: false,
+      title: "Barcelona 3–0 Bayern Munich",
+      venue: "Camp Nou, Barcelona · Semi-Final First Leg",
+      badge: "Messi's Camp Nou Double",
+      summary: "Lionel Messi struck twice in three late minutes before assisting Neymar as Barcelona took control of the semi-final.",
+      details: "<strong>Scorers:</strong> Messi 77', 80', Neymar 90+4'<br><strong>Turning Point:</strong> Messi chipped Manuel Neuer from the edge of the box to break a 0–0 deadlock on 77 minutes.<br><strong>Legacy:</strong> Powered Barcelona toward their second continental treble."
+    },
+    {
+      year: "2015",
+      isFinal: true,
+      title: "Juventus 1–3 Barcelona",
+      venue: "Olympiastadion, Berlin · Final",
+      badge: "MSN Treble",
+      summary: "Luis Enrique's Barcelona conquered Juventus in Berlin to become the first club to win two European trebles.",
+      details: "<strong>Scorers:</strong> Morata 55' — Rakitić 4', Suárez 68', Neymar 90+7'<br><strong>Turning Point:</strong> Luis Suárez pounced on Gianluigi Buffon's parry from Messi's shot to restore the lead.<br><strong>Legacy:</strong> Capped one of the most lethal attacking seasons in club football history."
+    },
+    {
+      year: "2016",
+      isFinal: false,
+      title: "Bayern Munich 4–2 Juventus (AET)",
+      venue: "Allianz Arena, Munich · Round of 16",
+      badge: "91st-Minute Rescue",
+      summary: "Trailing 2–0 at home, Bayern forced extra time in the 91st minute before Thiago and Coman struck.",
+      details: "<strong>Scorers:</strong> Lewandowski 73', Müller 90+1', Thiago 108', Coman 110' — Pogba 5', Cuadrado 28'<br><strong>Turning Point:</strong> Thomas Müller headed Kingsley Coman's cross home in stoppage time.<br><strong>Legacy:</strong> Eliminated the 2015 finalists in a 6–4 aggregate thriller."
+    },
+    {
+      year: "2016",
+      isFinal: true,
+      title: "Real Madrid 1–1 Atlético Madrid (5–3 pens)",
+      venue: "San Siro, Milan · Final",
+      badge: "Undécima Shootout",
+      summary: "Yannick Carrasco canceled out Sergio Ramos's opener before Cristiano Ronaldo buried the decisive penalty.",
+      details: "<strong>Scorers:</strong> Ramos 15' — Carrasco 79'<br><strong>Turning Point:</strong> Juanfran's spot-kick struck the post before Ronaldo converted.<br><strong>Legacy:</strong> Delivered Zinedine Zidane's first Champions League title as a manager."
+    },
+    {
+      year: "2017",
+      isFinal: false,
+      title: "Barcelona 6–1 PSG",
+      venue: "Camp Nou, Barcelona · Round of 16",
+      badge: "La Remontada",
+      summary: "Needing three goals after the 88th minute to overturn a 4–0 first-leg deficit, Barcelona pulled off the impossible.",
+      details: "<strong>Scorers:</strong> Suárez 3', Kurzawa 40' (og), Messi 50' (pen), Neymar 88', 90+1' (pen), Roberto 90+5' — Cavani 62'<br><strong>Turning Point:</strong> Neymar's free-kick, penalty, and chipped assist in the final seven minutes.<br><strong>Legacy:</strong> The only 4–0 first-leg deficit ever overturned in Champions League history."
+    },
+    {
+      year: "2017",
+      isFinal: false,
+      title: "Real Madrid 4–2 Bayern Munich (AET)",
+      venue: "Santiago Bernabéu, Madrid · Quarter-Final Second Leg",
+      badge: "Ronaldo's Extra-Time Hat-Trick",
+      summary: "After Bayern forced extra time with ten men, Cristiano Ronaldo completed a hat-trick before Marco Asensio finished it off.",
+      details: "<strong>Scorers:</strong> Ronaldo 76', 105', 109', Asensio 112' — Lewandowski 53' (pen), Ramos 78' (og)<br><strong>Turning Point:</strong> Arturo Vidal's red card left Bayern a man down heading into extra time.<br><strong>Legacy:</strong> Sent Real Madrid (6–3 on aggregate) into their seventh straight semi-final."
+    },
+    {
+      year: "2017",
+      isFinal: true,
+      title: "Juventus 1–4 Real Madrid",
+      venue: "Millennium Stadium, Cardiff · Final",
+      badge: "First Back-to-Back UCL",
+      summary: "Cristiano Ronaldo scored twice as Real Madrid became the first club to retain the UEFA Champions League.",
+      details: "<strong>Scorers:</strong> Ronaldo 20', 64', Casemiro 61', Asensio 90' — Mandžukić 27'<br><strong>Turning Point:</strong> Casemiro's deflected 30-yard strike and Ronaldo's near-post finish three minutes later.<br><strong>Legacy:</strong> Broke the Champions League title-defense curse."
+    },
+    {
+      year: "2018",
+      isFinal: false,
+      title: "AS Roma 3–0 Barcelona",
+      venue: "Stadio Olimpico, Rome · Quarter-Final",
+      badge: "Manolas Miracle",
+      summary: "Trailing 4–1 from the Camp Nou, Roma shocked Barcelona 3–0 to advance on away goals.",
+      details: "<strong>Scorers:</strong> Džeko 6', De Rossi 58' (pen), Manolas 82'<br><strong>Turning Point:</strong> Kostas Manolas glanced Cengiz Ünder's corner inside the far post on 82 minutes.<br><strong>Legacy:</strong> Sent Rome into euphoria with an unforgettable 4–4 away-goals comeback."
+    },
+    {
+      year: "2018",
+      isFinal: false,
+      title: "Real Madrid 1–3 Juventus",
+      venue: "Santiago Bernabéu, Madrid · Quarter-Final",
+      badge: "98th-Minute Decider",
+      summary: "Juventus wiped out a 3–0 home loss in Madrid before Cristiano Ronaldo buried a stoppage-time penalty.",
+      details: "<strong>Scorers:</strong> Ronaldo 90+8' (pen) — Mandžukić 2', 37', Matuidi 61'<br><strong>Turning Point:</strong> Medhi Benatia's challenge on Lucas Vázquez in the 93rd minute and Buffon's subsequent red card.<br><strong>Legacy:</strong> Kept Real Madrid's three-peat run alive by the narrowest of margins."
+    },
+    {
+      year: "2018",
+      isFinal: false,
+      title: "Liverpool 5–2 Roma",
+      venue: "Anfield, Liverpool · Semi-Final First Leg",
+      badge: "Salah's Anfield Show",
+      summary: "Mohamed Salah scored twice and set up two more as Liverpool raced to a 5–0 lead at Anfield before two late Roma goals.",
+      details: "<strong>Scorers:</strong> Salah 36', 45+1', Mané 56', Firmino 61', 69' — Džeko 81', Perotti 85' (pen)<br><strong>Turning Point:</strong> Salah's first-half double and assist for Sadio Mané broke Roma open.<br><strong>Legacy:</strong> Liverpool held on 7–6 on aggregate across the two legs to reach Kyiv."
+    },
+    {
+      year: "2018",
+      isFinal: true,
+      title: "Real Madrid 3–1 Liverpool",
+      venue: "NSC Olimpiyskiy, Kyiv · Final",
+      badge: "Bale's Bicycle Kick",
+      summary: "Gareth Bale came off the bench to score an acrobatic overhead kick as Real Madrid completed a three-peat.",
+      details: "<strong>Scorers:</strong> Benzema 51', Bale 64', 83' — Mané 55'<br><strong>Turning Point:</strong> Bale's extraordinary bicycle kick three minutes after entering as a substitute.<br><strong>Legacy:</strong> Made Real Madrid the first team since Bayern in 1976 to win three straight titles."
+    },
 
-      filterBar.querySelectorAll(".finals-filter-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          filterBar.querySelectorAll(".finals-filter-btn").forEach(function (b) {
-            b.classList.remove("active");
-          });
-          btn.classList.add("active");
-          activeCat = btn.dataset.cat;
-          renderCards();
-        });
-      });
-
-      renderCards();
+    // 81–100: Recent Classics & New Era (2019–2025)
+    {
+      year: "2019",
+      isFinal: false,
+      title: "PSG 1–3 Manchester United",
+      venue: "Parc des Princes, Paris · Round of 16",
+      badge: "94th-Minute VAR Penalty",
+      summary: "Down 2–0 from Old Trafford, a depleted Manchester United won 3–1 in Paris on away goals.",
+      details: "<strong>Scorers:</strong> Lukaku 2', 30', Rashford 90+4' (pen) — Bernat 12'<br><strong>Turning Point:</strong> Marcus Rashford smashed home a stoppage-time VAR penalty.<br><strong>Legacy:</strong> The first team in European Cup history to overturn a 2–0 home first-leg defeat."
+    },
+    {
+      year: "2019",
+      isFinal: false,
+      title: "Juventus 3–0 Atlético Madrid",
+      venue: "Allianz Stadium, Turin · Round of 16",
+      badge: "Ronaldo Hat-Trick",
+      summary: "Trailing 2–0 from Madrid, Cristiano Ronaldo scored a hat-trick in Turin to single-handedly turn the tie.",
+      details: "<strong>Scorers:</strong> Ronaldo 27', 48', 86' (pen)<br><strong>Turning Point:</strong> Ronaldo's 86th-minute penalty completed his eighth Champions League hat-trick.<br><strong>Legacy:</strong> Another signature knockout rescue by Mr. Champions League."
+    },
+    {
+      year: "2019",
+      isFinal: false,
+      title: "Liverpool 4–0 Barcelona",
+      venue: "Anfield, Liverpool · Semi-Final",
+      badge: "Corner Taken Quickly",
+      summary: "Without Mohamed Salah or Roberto Firmino, Liverpool erased a 3–0 first-leg deficit on a roaring Anfield night.",
+      details: "<strong>Scorers:</strong> Origi 7', 79', Wijnaldum 54', 56'<br><strong>Turning Point:</strong> Trent Alexander-Arnold's improvised quick corner caught Barcelona's defense switching off.<br><strong>Legacy:</strong> One of Anfield's greatest European nights, sending Jürgen Klopp's side to Madrid."
+    },
+    {
+      year: "2019",
+      isFinal: false,
+      title: "Ajax 2–3 Tottenham Hotspur",
+      venue: "Johan Cruijff ArenA, Amsterdam · Semi-Final",
+      badge: "Lucas Moura Hat-Trick",
+      summary: "Trailing 3–0 on aggregate at half-time in Amsterdam, Tottenham stunned Ajax with a 96th-minute winner.",
+      details: "<strong>Scorers:</strong> De Ligt 5', Ziyech 35' — Lucas Moura 55', 59', 90+6'<br><strong>Turning Point:</strong> Lucas Moura's left-footed finish in the sixth minute of added time completed his hat-trick.<br><strong>Legacy:</strong> Sent Spurs to their first-ever European Cup final in sheer disbelief."
+    },
+    {
+      year: "2019",
+      isFinal: false,
+      title: "Manchester City 4–3 Tottenham Hotspur",
+      venue: "Etihad Stadium, Manchester · Quarter-Final",
+      badge: "VAR Rollercoaster",
+      summary: "Four goals in the first 11 minutes and a disallowed 93rd-minute winner settled a breathless all-English tie.",
+      details: "<strong>Scorers:</strong> Sterling 4', 21', B. Silva 11', Agüero 59' — Son 7', 10', Llorente 73'<br><strong>Turning Point:</strong> Raheem Sterling's stoppage-time hat-trick goal was ruled out for an offside against Sergio Agüero.<br><strong>Legacy:</strong> Tottenham advanced 4–4 on away goals in the most chaotic VAR night in UCL history."
+    },
+    {
+      year: "2019",
+      isFinal: true,
+      title: "Tottenham Hotspur 0–2 Liverpool",
+      venue: "Metropolitano Stadium, Madrid · Final",
+      badge: "Liverpool's Sixth",
+      summary: "Mohamed Salah's early penalty and Divock Origi's late strike delivered Liverpool's sixth European Cup.",
+      details: "<strong>Scorers:</strong> Salah 2' (pen), Origi 87'<br><strong>Turning Point:</strong> Alisson Becker made eight saves before Origi's low diagonal finish sealed the trophy.<br><strong>Legacy:</strong> Capped Jürgen Klopp's transformation of Liverpool."
+    },
+    {
+      year: "2020",
+      isFinal: false,
+      title: "Atalanta 1–2 PSG",
+      venue: "Estádio da Luz, Lisbon · Quarter-Final",
+      badge: "Lisbon Late Escape",
+      summary: "Trailing 1–0 entering the 90th minute in a single-leg quarter-final, PSG scored twice in three minutes.",
+      details: "<strong>Scorers:</strong> Pašalić 27' — Marquinhos 90', Choupo-Moting 90+3'<br><strong>Turning Point:</strong> Kylian Mbappé squared for Eric Maxim Choupo-Moting in the 93rd minute.<br><strong>Legacy:</strong> Sent PSG into their first Champions League semi-final in 25 years."
+    },
+    {
+      year: "2020",
+      isFinal: false,
+      title: "Manchester City 1–3 Lyon",
+      venue: "Estádio José Alvalade, Lisbon · Quarter-Final",
+      badge: "Lisbon Quarter-Final Shock",
+      summary: "Moussa Dembélé came off the bench to score twice as Lyon stunned Manchester City in a single-leg quarter-final.",
+      details: "<strong>Scorers:</strong> De Bruyne 69' — Cornet 24', Dembélé 79', 87'<br><strong>Turning Point:</strong> Dembélé broke in behind City's defense on 79 minutes before adding a late rebound.<br><strong>Legacy:</strong> Knocked Manchester City out in the Lisbon mini-tournament."
+    },
+    {
+      year: "2020",
+      isFinal: false,
+      title: "Barcelona 2–8 Bayern Munich",
+      venue: "Estádio da Luz, Lisbon · Quarter-Final",
+      badge: "Lisbon Demolition",
+      summary: "Bayern Munich scored four goals in the first 31 minutes on their way to an astonishing 8–2 rout.",
+      details: "<strong>Scorers:</strong> Müller 4', 31', Perišić 21', Gnabry 27', Kimmich 63', Lewandowski 82', Coutinho 85', 89' — Alaba 7' (og), Suárez 57'<br><strong>Turning Point:</strong> Four goals inside half an hour overwhelmed Barcelona completely.<br><strong>Legacy:</strong> Barcelona's heaviest European defeat in history."
+    },
+    {
+      year: "2020",
+      isFinal: true,
+      title: "PSG 0–1 Bayern Munich",
+      venue: "Estádio da Luz, Lisbon · Final",
+      badge: "11-Win Perfect Run",
+      summary: "Kingsley Coman headed home against his boyhood club as Bayern became the first team to win every match in a campaign.",
+      details: "<strong>Scorers:</strong> Coman 59'<br><strong>Turning Point:</strong> Joshua Kimmich's pinpoint cross to the far post and Manuel Neuer's saves from Neymar and Mbappé.<br><strong>Legacy:</strong> Completed Hansi Flick's sextuple-winning Bayern machine."
+    },
+    {
+      year: "2021",
+      isFinal: false,
+      title: "Bayern Munich 2–3 PSG",
+      venue: "Allianz Arena, Munich · Quarter-Final",
+      badge: "Snowstorm Shootout",
+      summary: "In heavy Munich snowfall, Kylian Mbappé scored twice as PSG beat holders Bayern 3–2.",
+      details: "<strong>Scorers:</strong> Choupo-Moting 37', Müller 60' — Mbappé 3', 68', Marquinhos 28'<br><strong>Turning Point:</strong> Mbappé's low near-post finish on 68 minutes after Bayern had leveled from 2–0 down.<br><strong>Legacy:</strong> Avenged PSG's 2020 final defeat on away goals."
+    },
+    {
+      year: "2021",
+      isFinal: false,
+      title: "Chelsea 2–0 Real Madrid",
+      venue: "Stamford Bridge, London · Semi-Final Second Leg",
+      badge: "Stamford Bridge Control",
+      summary: "Timo Werner and Mason Mount struck as Chelsea outplayed Real Madrid to reach the 2021 final.",
+      details: "<strong>Scorers:</strong> Werner 28', Mount 85'<br><strong>Turning Point:</strong> N'Golo Kante drove forward late and set up Christian Pulisic to square for Mount's clincher.<br><strong>Legacy:</strong> Sent Chelsea (3–1 on aggregate) into an all-English final against Manchester City."
+    },
+    {
+      year: "2021",
+      isFinal: true,
+      title: "Manchester City 0–1 Chelsea",
+      venue: "Estádio do Dragão, Porto · Final",
+      badge: "Havertz in Porto",
+      summary: "Kai Havertz rounded Ederson to score the lone goal as Thomas Tuchel's Chelsea conquered Manchester City.",
+      details: "<strong>Scorers:</strong> Havertz 42'<br><strong>Turning Point:</strong> Mason Mount's defense-splitting pass through the middle for Havertz.<br><strong>Legacy:</strong> Delivered Chelsea's second Champions League crown."
+    },
+    {
+      year: "2022",
+      isFinal: false,
+      title: "Real Madrid 3–1 PSG",
+      venue: "Santiago Bernabéu, Madrid · Round of 16",
+      badge: "Benzema's 17-Minute Hat-Trick",
+      summary: "Down 2–0 on aggregate with 30 minutes left, Karim Benzema scored a 17-minute hat-trick to stun PSG.",
+      details: "<strong>Scorers:</strong> Benzema 61', 76', 78' — Mbappé 39'<br><strong>Turning Point:</strong> Benzema's press forced Gianluigi Donnarumma into an error on 61 minutes.<br><strong>Legacy:</strong> Ignited Real Madrid's miracle 2021–22 knockout run."
+    },
+    {
+      year: "2022",
+      isFinal: false,
+      title: "Real Madrid 2–3 Chelsea (AET)",
+      venue: "Santiago Bernabéu, Madrid · Quarter-Final",
+      badge: "Modrić Trivela",
+      summary: "Chelsea overturned a 3–1 home loss to lead 3–0 in Madrid before Luka Modrić and Karim Benzema rescued Real.",
+      details: "<strong>Scorers:</strong> Rodrygo 80', Benzema 96' — Mount 15', Rüdiger 51', Werner 75'<br><strong>Turning Point:</strong> Luka Modrić's outside-of-the-boot assist for Rodrygo on 80 minutes.<br><strong>Legacy:</strong> Real Madrid survived 5–4 on aggregate in an extra-time epic."
+    },
+    {
+      year: "2022",
+      isFinal: false,
+      title: "Manchester City 4–3 Real Madrid",
+      venue: "Etihad Stadium, Manchester · Semi-Final First Leg",
+      badge: "Seven-Goal First Leg",
+      summary: "City threatened to blow Real Madrid away, yet Karim Benzema's Panenka penalty kept the tie alive at 4–3.",
+      details: "<strong>Scorers:</strong> De Bruyne 2', Jesus 11', Foden 53', B. Silva 74' — Benzema 33', 82' (pen), Vinícius Júnior 55'<br><strong>Turning Point:</strong> Benzema's audacious Panenka penalty at 4–2 down.<br><strong>Legacy:</strong> Set the stage for Madrid's second-leg miracle."
+    },
+    {
+      year: "2022",
+      isFinal: false,
+      title: "Real Madrid 3–1 Manchester City (AET)",
+      venue: "Santiago Bernabéu, Madrid · Semi-Final",
+      badge: "90-Second Miracle",
+      summary: "Down 5–3 on aggregate in the 90th minute, Rodrygo struck twice in 90 seconds before Karim Benzema sealed it.",
+      details: "<strong>Scorers:</strong> Rodrygo 90', 90+1', Benzema 95' (pen) — Mahrez 73'<br><strong>Turning Point:</strong> Jack Grealish had two late chances cleared off the line minutes before Rodrygo's equalizer.<br><strong>Legacy:</strong> Crowned Real Madrid's 2021–22 campaign of improbable late comebacks."
+    },
+    {
+      year: "2022",
+      isFinal: true,
+      title: "Liverpool 0–1 Real Madrid",
+      venue: "Stade de France, Paris · Final",
+      badge: "Courtois Masterclass",
+      summary: "Thibaut Courtois made nine saves—a final record—while Vinícius Júnior tapped in Madrid's lone counter-attack.",
+      details: "<strong>Scorers:</strong> Vinícius Júnior 59'<br><strong>Turning Point:</strong> Courtois's full-stretch fingertip stop from Mohamed Salah in the 82nd minute.<br><strong>Legacy:</strong> Secured Carlo Ancelotti's fourth Champions League title and Madrid's 14th."
+    },
+    {
+      year: "2023",
+      isFinal: false,
+      title: "Liverpool 2–5 Real Madrid",
+      venue: "Anfield, Liverpool · Round of 16",
+      badge: "Anfield Turnaround",
+      summary: "Down 2–0 inside 14 minutes at Anfield, Real Madrid roared back with five unanswered goals.",
+      details: "<strong>Scorers:</strong> Núñez 4', Salah 14' — Vinícius Júnior 21', 36', Militão 47', Benzema 55', 67'<br><strong>Turning Point:</strong> Vinícius Júnior's curled finish on 21 minutes sparked Madrid's five-goal blitz.<br><strong>Legacy:</strong> Real Madrid became the first visiting team to score five at Anfield in Europe."
+    },
+    {
+      year: "2023",
+      isFinal: false,
+      title: "Manchester City 3–0 Bayern Munich",
+      venue: "Etihad Stadium, Manchester · Quarter-Final First Leg",
+      badge: "Rodri & Bernardo at the Etihad",
+      summary: "Rodri, Bernardo Silva, and Erling Haaland gave Manchester City a commanding first-leg win over Bayern.",
+      details: "<strong>Scorers:</strong> Rodri 27', Bernardo Silva 70', Haaland 76'<br><strong>Turning Point:</strong> Rodri curled a left-footed strike into the top corner from outside the box on 27 minutes.<br><strong>Legacy:</strong> Set City on course (4–1 on aggregate) toward their 2023 treble."
     }
+  ];
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = temp;
+    }
+    return copy;
+  }
+
+  function renderCards() {
+    const selectedTen = shuffleArray(iconicFinalsData).slice(0, 10);
+    grid.innerHTML = "";
+
+    selectedTen.forEach(function (item, idx) {
+      const eraPage = item.isFinal ? getEraPageForYear(item.year) : null;
+      const headingContent = eraPage
+        ? '<a href="' + eraPage + '?year=' + item.year + '">' + item.title + '</a>'
+        : item.title;
+
+      const card = document.createElement("article");
+      card.className = "iconic-final-card";
+      card.innerHTML =
+        '<div class="final-card-top">' +
+          '<span class="final-year-pill">' + item.year + '</span>' +
+          '<span class="final-cat-tag">' + item.badge + '</span>' +
+        '</div>' +
+        '<h3 class="final-match-title"><strong>' + headingContent + '</strong></h3>' +
+        '<p class="final-venue">' + item.venue + '</p>' +
+        '<p class="final-summary">' + item.summary + '</p>' +
+        '<div class="final-card-actions">' +
+          '<button type="button" class="final-relive-btn" data-idx="' + idx + '">Relive Match Details &darr;</button>' +
+          '<div class="final-relive-details" id="finaldetail-' + idx + '">' + item.details + '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll(".final-relive-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const detailEl = document.getElementById("finaldetail-" + btn.dataset.idx);
+        if (!detailEl) return;
+        const isOpen = detailEl.classList.toggle("open");
+        btn.innerHTML = isOpen ? "Hide Match Details &uarr;" : "Relive Match Details &darr;";
+      });
+    });
+  }
+
+  renderCards();
+}
     document.addEventListener("DOMContentLoaded", function () {
       linkifyWinningYears();
       initClubCompareMode();
@@ -3252,8 +4279,83 @@ function initIconicFinalsHub() {
       initBlindRankingGame();
       initSearchEmptyState();
       initIconicFinalsHub();
+document.addEventListener("input", function (e) {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.type === "search")) {
+    document.body.classList.toggle("is-searching", e.target.value.trim().length > 0);
+  }
+});
 
     });
+(function injectUclPredictorCard() {
+  const arena = document.getElementById("interactiveArenaSection") || document.querySelector(".leaderboards-section");
+  if (!arena || document.getElementById("ucl-predictor-hub")) return;
+
+  const predSec = document.createElement("section");
+  predSec.id = "ucl-predictor-hub";
+  predSec.className = "leaderboards-section";
+  predSec.style.marginTop = "36px";
+  predSec.innerHTML =
+    '<div class="section-header" style="margin-bottom: 16px;">' +
+    '<h2 style="margin: 0; font-size: 1.55rem; color: #f8fafc;">2026/27 UCL Predictor</h2>' +
+    '<p style="margin: 6px 0 0 0; color: #94a3b8; font-size: 0.95rem;">Live algorithmic title probabilities and odds for all 36 clubs</p>' +
+    '</div>' +
+    '<a href="ucl-predictor.html" class="era-card" style="display: block; text-decoration: none; border-color: rgba(250, 204, 21, 0.35);">' +
+    '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">' +
+    '<div>' +
+    '<div class="era-years" style="color: #facc15;">LIVE SEASON MODEL &middot; 2026/27</div>' +
+    '<h3 style="margin: 0.35rem 0;">2026/27 UEFA Champions League Title Predictor</h3>' +
+    '<p style="margin: 0; opacity: 0.85;">Explore live win probabilities, fractional &amp; decimal odds, and projected knockout paths across the 2026/27 season.</p>' +
+    '</div>' +
+    '<span style="background: rgba(250, 204, 21, 0.14); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.35); padding: 0.55rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; white-space: nowrap;">Open Live Predictor &rarr;</span>' +
+    '</div>' +
+    '</a>';
+
+  arena.insertAdjacentElement("afterend", predSec);
+})();
+function toggleJumpMenu(e) {
+  if (e) e.stopPropagation();
+  const panel = document.getElementById("jumpMenuPanel");
+  if (!panel) return;
+  panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+function jumpToSection(e, targetId) {
+  if (e) e.preventDefault();
+  const panel = document.getElementById("jumpMenuPanel");
+  if (panel) panel.style.display = "none";
+
+  if (targetId === "top") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  let el = document.getElementById(targetId);
+
+  if (!el && targetId === "eras-section") {
+    el = document.querySelector(".eras-section");
+  }
+  if (!el && targetId === "leaderboards-section") {
+    el = document.querySelector(".leaderboards-section");
+  }
+  if (!el && targetId === "greatest-nights") {
+    const headings = Array.from(document.querySelectorAll("h2"));
+    const match = headings.find((h) => /greatest|iconic/i.test(h.textContent));
+    el = match ? (match.closest("section") || match) : null;
+  }
+
+  if (el) {
+    const nav = document.querySelector(".top-nav");
+    const subNav = document.querySelector(".sub-nav-bar");
+    const totalHeaderHeight = (nav ? nav.offsetHeight : 0) + (subNav ? subNav.offsetHeight : 0) + 18;
+    const y = el.getBoundingClientRect().top + window.scrollY - totalHeaderHeight;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+}document.addEventListener("click", function (e) {
+  const wrap = document.querySelector(".jump-nav-wrap");
+  const panel = document.getElementById("jumpMenuPanel");
+  if (panel && wrap && !wrap.contains(e.target)) {
+    panel.style.display = "none";
+  }
+});
         </script>
 </body>
 </html>
